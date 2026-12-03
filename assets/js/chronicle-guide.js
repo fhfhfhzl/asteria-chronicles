@@ -70,6 +70,70 @@ navItems.splice(0, navItems.length, ...menuOrder.map(key=>[key, menuLabels.get(k
 const retiredPages = {'edition-0':'guild','edition-1':'guild','edition-2':'timeline',combat:'characters'};
 const oldPage = location.hash.slice(1);
 if (retiredPages[oldPage]) history.replaceState(null,'','#'+retiredPages[oldPage]);
+function asteriaNovelEraText(input) {
+  return String(input)
+    .replace(/영웅이\s*사라진\s*500\s*년\s*후\s*,?\s*마왕이\s*깨어났다/g, '아스테리아 연대기')
+    .replace(/5년간 이어진 전쟁과 봉인, 그리고 500년 후 깨어난 마왕\./g, '5년 전쟁 끝에 봉인된 마왕, 그리고 훗날 그 위협과 맞서는 새 세대.')
+    .replace(/PART I · 500 YEARS AGO/g, 'PART I')
+    .replace(/PART II · 500 YEARS LATER/g, 'PART II')
+    .replace(/(?:500|오백)\s*년의 시간, 하나의 세계/g, '두 시대, 하나의 세계')
+    .replace(/(?:500|오백)\s*년의 간극과/g, '두 시대 사이의 간극과')
+    .replace(/(?:500|오백)\s*년의 간격을/g, '두 시대의 간격을')
+    .replace(/(?:500|오백)\s*년의 (?:간극|간격)/g, '두 시대 사이')
+    .replace(/(?:500|오백)\s*년\s*전[·/]후/g, '1·2부')
+    .replace(/(?:500|오백)\s*년\s*전후/g, '1·2부')
+    .replace(/(?:500|오백)\s*년\s*후 이전/g, '2부 이전')
+    .replace(/(?:500|오백)\s*년\s*후(?:에도|까지|보다)/g, m => '2부 시점'+m.match(/(?:에도|까지|보다)$/)[0])
+    .replace(/(?:500|오백)\s*년\s*전보다/g, '1부 시점보다')
+    .replace(/(?:500|오백)\s*년\s*전에는/g, '1부에서는')
+    .replace(/(?:500|오백)\s*년\s*후에는/g, '2부에서는')
+    .replace(/(?:500|오백)\s*년\s*전/g, '1부')
+    .replace(/(?:500|오백)\s*년\s*후/g, '2부')
+    .replace(/육체 19세\s*\/\s*실제 500년 이상/g, '외형 약 19세 / 실제 연령 미정')
+    .replace(/외형 약 15세\s*\/\s*실제 500년 이상/g, '외형 약 15세 / 실제 연령은 간부 연대기 참고')
+    .replace(/실제로는 500년 이상 살아왔지만/g, '오랜 세월 살아왔지만')
+    .replace(/자전적으로 기억하는 삶은 약 500년이다/g, '자전적으로 기억하는 삶의 정확한 기간은 미정이다')
+    .replace(/아르벨라제 왕조는 약 500년 역사이고/g, '아르벨라제 왕조가 이어져 왔으며')
+    .replace(/아르벨라제 왕조의 약 500년에 걸친 역사가 시작된다/g, '아르벨라제 왕조가 시작된다')
+    .replace(/카이엔 이후의 500년/g, '카이엔이 떠난 뒤')
+    .replace(/루나의 500년간 기록/g, '루나의 기록')
+    .replace(/(?:약\s+)?(?:500|오백)\s*년(?:간| 동안)의/g, '오랜 세월에 걸친')
+    .replace(/(?:약\s+)?(?:500|오백)\s*년(?:간| 동안| 내내)/g, '오랜 세월 동안')
+    .replace(/500년 이상 생존/g, '장기간 생존')
+    .replace(/500년의 (?:기록|삶|경험|사랑)/g, m => '오랜 세월의 '+m.slice(6))
+    .replace(/500년을/g, '오랜 세월을')
+    .replace(/500년 사이/g, '두 시대 사이')
+    .replace(/500년 세뇌/g, '장기 세뇌')
+    .replace(/500년 연구/g, '오랜 연구')
+    .replace(/500년 서사/g, '두 시대 서사')
+    .replace(/(?:약 )?500년(?=\s*[:|])/g, '두 시대 사이')
+    .replace(/봉인 이후 500년/g, '봉인 이후 두 시대 사이')
+    .replace(/두 생존자의 500년/g, '두 생존자가 보낸 시간')
+    .replace(/500년 현재 삶/g, '현재 삶')
+    .replace(/500년 독립 설정집/g, '두 시대 독립 설정집')
+    .replace(/《500년》/g, '《아스테리아 연대기》');
+}
+
+function displayNovelEras(root) {
+  if (!root) return;
+  // Labels change, but the original option values still drive filters and saved records.
+  for (const opt of root.querySelectorAll('option')) {
+    const label = asteriaNovelEraText(opt.textContent);
+    if (label !== opt.textContent) {
+      if (!opt.hasAttribute('value')) opt.value = opt.value;
+      opt.textContent = label;
+    }
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.parentElement?.closest('option, textarea, script, style')) {
+      const label = asteriaNovelEraText(node.nodeValue);
+      if (label !== node.nodeValue) node.nodeValue = label;
+    }
+  }
+}
+
 const archiveRender = render;
 let lastArchive;
 function writerToggle() {
@@ -248,8 +312,17 @@ render = function renderArchiveEdition(){
     }
   }
   protectLunaOrigin();
+  displayNovelEras($('#main'));
+  document.title = asteriaNovelEraText(document.title);
   $('#main').insertAdjacentHTML('beforeend','<footer class="guide-footer">'+writerToggle()+'</footer>');
 };
 document.addEventListener('click',event=>{
   if(event.target.closest('[data-writer-toggle]')){chronicleAuthor=!chronicleAuthor;render();}
 });
+
+// The editing dialog is outside the main content and opens without re-rendering.
+const eraDialog = $('#editor');
+if (eraDialog && typeof MutationObserver === 'function') {
+  const eraDialogObserver = new MutationObserver(() => displayNovelEras(eraDialog));
+  eraDialogObserver.observe(eraDialog, {childList: true, subtree: true});
+}
