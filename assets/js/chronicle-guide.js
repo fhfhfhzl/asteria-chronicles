@@ -242,11 +242,45 @@ renderLore = function(){
   } finally {data.lore=records;}
 };
 
+// Keep the legacy desktop app in sync with the published v15 profile descriptions.
+const desktopCostumeV15 = {
+  "카이엔 아르벨라제": "정통 모험가 검사복. 짧은 후드 망토, 가죽 상의·벨트, 어깨·팔·무릎 부분 금속 보호구, 긴 바지와 장화.",
+  "바렌 드 프리드리히": "절제된 군복풍 공작 제복. 높은 깃, 가로형 가슴 장식, 견장, 긴 코트, 장갑·팔 보호대·부츠.",
+  "카르코 더스틴": "숲의 레인저복. 넉넉한 후드 망토, 튜닉과 벨트, 활동적인 바지, 끈 장화, 활·화살통. 거대한 근육질 체격에 맞춤.",
+  "로제 엘리시아": "경량 격투가복. 간결한 민소매 또는 짧은 소매 상의, 벨트, 긴 바지, 격투 장갑, 부츠, 의료용 허리 가방. 프릴과 복잡한 장식 없음.",
+  "아리아 글라스": "정통 마법사 로브. 높은 깃, 긴소매, 허리띠, 앞이 짧고 뒤가 긴 로브, 무릎 길이 치마, 끈 부츠, 연구용 허리 가방.",
+  "카엘 아르벨라제": "고급 왕세자 군복풍 제복. 높은 깃, 견장, 체인, 훈장, 자수, 한쪽 어깨 망토, 슬림한 바지와 부츠. 비싸고 고급스러운 옷을 많이 소유.",
+  "카이 아르벨라제": "귀족풍 마법사복. 셔츠와 조끼, 긴 코트, 금속 테두리·자수, 긴 바지, 장갑, 발목 부츠, 벨트와 체인. 안경은 참고 대상 아님.",
+  "렌 피츠": "민소매 경량 검사복. 목 스카프, 손가락이 드러나는 장갑, 팔 보호대, 넓은 벨트, 긴 바지, 천 붕대와 부츠. 쌍검은 적용하지 않음.",
+  "시온": "우아한 성직자풍 전투복. 높은 깃, 짧은 어깨 케이프, 허리선이 잡힌 긴 분할 로브, 바지·부츠, 절제된 자수. 도끼 중심 전투 유지.",
+  "아샤 베르디아": "우아한 전투 마법사복. 밀착형 가죽 상의, 코르셋형 허리, 드러난 어깨, 긴 팔 보호대, 바지 또는 트임 치마, 긴 부츠. 참고 이미지 색·무기·흡연 제외.",
+  "세라": "단정한 성녀복. 높은 깃, 짧은 어깨 케이프, 긴소매와 넓은 소맷단, 무릎 길이 원피스, 자수와 목 보석. 여성 복장만 참고.",
+  "루나": "주황색·노란색·흰색 계열의 풍성한 마법사복. 넓은 소매, 망토, 프릴·리본, 겹치마, 스타킹, 발목 부츠, 작은 가방. 모자 없음, 고양이 귀 노출.",
+  "에일린 발렌시아": "2부 성인 여행복. 어깨·허리가 드러나는 짧은 상의, 트임 깊은 긴 치마, 얇고 흐르는 원단, 보석·금속 장신구, 궁술 팔 보호대.",
+  "조이 콜린스": "비전투원 일상복. 긴 원피스, 풍성한 긴소매 블라우스, 끈 몸판, 긴 치마와 소박한 자수, 후드 망토, 가죽 신발. 전투 장비 없음.",
+  "시온 라우렌": "우아한 성직자풍 전투복. 높은 깃, 짧은 어깨 케이프, 허리선이 잡힌 긴 분할 로브, 바지·부츠, 절제된 자수. 도끼 중심 전투 유지.",
+  "세라 라우렌": "단정한 성녀복. 높은 깃, 짧은 어깨 케이프, 긴소매와 넓은 소맷단, 무릎 길이 원피스, 자수와 목 보석. 여성 복장만 참고."
+};
+function ensureCostumeV15(c, area, panels){
+  const title='기본 복장 · v15';
+  if(panels.has(title)||!Object.hasOwn(desktopCostumeV15,c.name))return;
+  const panel=document.createElement('div');
+  panel.className='panel';
+  const heading=document.createElement('h4');
+  heading.textContent=title;
+  const body=document.createElement('p');
+  body.textContent=desktopCostumeV15[c.name];
+  panel.append(heading,body);
+  area.append(panel);
+  panels.set(title,panel);
+}
+
 function characterDetails(c){
   const area=$('#main .text-areas');
   if(!area)return;
   const panels = new Map([...area.children].map(el=>[el.querySelector('h4')?.textContent,el]));
-  const sequence=['성격','말투','대표 대사 3가지 (말투 예시 · 정사 속 실제 발언 아님)','외형 상세','인물의 역사','전투 방식','가족·혈연·혼인','관계','추가 메모'];
+  ensureCostumeV15(c,area,panels);
+  const sequence=['성격','말투','대표 대사 3가지 (말투 예시 · 정사 속 실제 발언 아님)','외형 상세','기본 복장 · v15','인물의 역사','전투 방식','가족·혈연·혼인','관계','추가 메모'];
   for(const title of sequence)if(panels.has(title))area.append(panels.get(title));
   const appearance=panels.get('외형 상세');
   if(appearance && c.appearance){
