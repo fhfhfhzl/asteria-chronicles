@@ -113,6 +113,27 @@ function updateChronicleRecords(archive) {
   append('c8','family','직계 조상 노먼 피츠는 바렌과 조이의 아들이다.');
   if(Array.isArray(archive.relationships)){/* relationship data is managed separately by the existing renderer */}
 
+
+  // Remove superseded chronology in active mobile entries without deleting archival originals.
+  const fixes=[
+    ['조이는 작별을 고했다. 몇 주 뒤 조이는 임신 사실을 알았고','조이는 이미 임신한 상태에서 아무 설명 없이 떠났고'],
+    ['18세 시점 각각 13세·10세','18세 시점 각각 9세·7세'],['18세 기준 13세·10세','18세 기준 9세·7세'],['13세와 10세 남동생','9세와 7세 남동생'],
+    ['아버지 없는 아이로 키우고 싶지 않아 피츠라는 성을 지었다.','피츠 성의 유래는 미정이다.'],
+    ['82세에 노환으로 사망','88세에 자연사'],['78세에 사망','86세에 사망'],
+    ['열여섯 살에 모험을 떠나 A급 보스를','열일곱 살에 모험을 떠나 A급 보스를'],
+    ['16세에 모험을 떠나며','17세에 모험을 떠나며'],
+    ['카이엔과 바렌은 둘 다 16세에 만났다.','카이엔과 바렌은 모험가 등록 과정에서 만났다.'],
+    ['500년 동안 옛 동료','약 150년 동안 옛 동료'],['500년 동안 연구와 기록','약 150년 동안 연구와 기록'],
+    ['외형 나이: 약 18세.','외형 나이: 19세.']
+  ];
+  for(const row of records){for(const key of Object.keys(row)){if(typeof row[key]!=='string')continue;for(const [before,after] of fixes)row[key]=row[key].replaceAll(before,after);}}
+  for(const row of archive.lore){if(['canon-20261127-norman','canon-20261127-joy-life'].includes(row.id))row.detail=familyStory+' 노먼은 19세 조이가 출산한 은발·푸른 눈의 아들이다. 가족의 도움을 받아 양육했으며 노먼은 어부로 살아가다 라우하 출신 여성과 결혼하여 자녀 3명을 두었다. 조이 88세 자연사, 노먼 86세 사망.';}
+  change('c2','history',s=>s.replace(/\[2026-11-30 v7 최신 확정\][\s\S]*?(?=바렌과 조이는 동갑이다|$)/,'').replace('조이는 이미 임신한 상태에서 아무 설명 없이 떠났고 아스테리아 전역에 혼인 소식이 퍼진 것을 보고 바렌이 위치를 모르는 고향 라우하로 떠났다.','조이는 임신한 상태에서 아무 설명 없이 라우하로 떠났다.'));
+  change('c8','history',s=>s.replace(/본편 2부 중후반에 반환 편지,[\s\S]*?렌과 루나는 라우하 가족 묘지에서 조이와 노먼을 추모한다\./,'혈통을 발견하는 정확한 시점과 방법은 미정이다.'));
+  change('c12','appearance',s=>s.replace('실제로는 500년 이상 살아왔지만','실제 연령은 미상이며'));
+  change('c13','appearance',s=>s.replace('외형 나이: 약 18세.','외형 나이: 19세.'));
+  for(const person of archive.characters){if(person.id==='c23')person.notes='서울 부모님 집과 벨로른 임대주택에 거주. 음식은 떡볶이·삼겹살·초밥 선호. 마력 총량 등급은 추가 확인 필요.';}
+
   const staffNames = ['지아 메르벨','로웬 하르트','에린 로웰','마레트 에스카르','테오 바실','에반 로르크','미레나 벨라','에드릭 벨몬트'];
   for (const person of archive.characters) {
     if (staffNames.includes(person.name) && person.era==='500년 후') person.era='후대 길드';
