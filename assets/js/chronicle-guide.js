@@ -59,10 +59,10 @@ function updateChronicleRecords(archive) {
   const get = id => archive.characters.find(x=>x.id===id);
   const change = (id,key,fn) => {const p=get(id);if(p&&typeof p[key]==='string')p[key]=fn(p[key]);};
   const append = (id,key,txt) => change(id,key,s=>s.includes(txt)?s:s+'\n'+txt);
-  const familyStory='바렌과 조이는 동갑이다. 바렌은 10세부터 조이를 사랑했고 15세에 연애를 시작했다. 에드문트는 바렌의 부재 중 조이를 투옥하고 고문과 멸시를 가했으며 바렌은 몰랐다. 전쟁 후 두 사람은 재회하여 함께 살았다. 에드문트가 몰래 보낸 전령의 압박으로 임신한 조이는 아무 설명 없이 떠났다. 바렌은 전령·임신·아이의 존재를 전혀 몰랐다. 조이는 라우하에서 아이를 홀로 키우고 평생 미혼으로 살다가 88세에 자연사했다. 바렌은 이후 엘레오노라와 원치 않는 정략결혼을 했고 아내를 존중했다. 렌은 두 사람의 직계 5대손이다. 아이의 이름·성별은 현재 v17 문서에서 미정이며 기존 확정 기록 확인이 필요하다.';
+  const familyStory='바렌과 조이는 동갑이다. 바렌은 10세부터 조이를 사랑했고 15세에 연애를 시작했다. 에드문트는 바렌의 부재 중 조이를 투옥하고 고문과 멸시를 가했으며 바렌은 몰랐다. 전쟁 후 두 사람은 재회하여 함께 살았다. 에드문트가 몰래 보낸 전령의 압박으로 임신한 조이는 아무 설명 없이 떠났다. 바렌은 전령·임신·아이의 존재를 전혀 몰랐다. 조이는 라우하에서 아이를 홀로 키우고 평생 미혼으로 살다가 88세에 자연사했다. 바렌은 이후 엘레오노라와 원치 않는 정략결혼을 했고 아내를 존중했다. 렌은 두 사람의 직계 5대손이다. 두 사람의 아들은 노먼 피츠다.';
   change('c2','history',s=>s.includes(familyStory)?s:s.split('조이 콜린스와 서로 사랑했으나')[0].trim()+' '+familyStory);
-  up('c2',{family:'부: 에드문트. 모: 마리엘. 친남동생: 디트리히(9세), 펠릭스(7세). 배우자: 엘레오노라. 과거 연인: 조이 콜린스. 두 사람의 자녀 및 직계 5대손 렌 피츠.',relationships:familyStory,speech:'전원에게 존댓말. 이름 뒤에 님을 붙이지 않는다. 조이와 두 남동생에게도 존댓말.'});
-  up('c22',{age:'1부 18세 / 88세 자연사',history:familyStory,family:'과거 연인 바렌 드 프리드리히. 배우자 없음. 바렌과의 자녀 1명(이름·성별 확인 필요). 직계 5대손 렌 피츠.',relationships:'바렌과 재회·동거한 뒤 임신 사실을 숨기고 떠났다. 렌은 두 사람의 직계 5대손. 조이는 전원에게 존댓말.',speech:'전원에게 존댓말.'});
+  up('c2',{family:'부: 에드문트. 모: 마리엘. 친남동생: 디트리히(9세), 펠릭스(7세). 배우자: 엘레오노라. 과거 연인: 조이 콜린스. 아들 노먼 피츠 및 직계 5대손 렌 피츠.',relationships:familyStory,speech:'전원에게 존댓말. 이름 뒤에 님을 붙이지 않는다. 조이와 두 남동생에게도 존댓말.'});
+  up('c22',{age:'1부 18세 / 88세 자연사',history:familyStory,family:'부 토비아스 콜린스(어부), 모 로잘린 콜린스(해산물 상인), 오빠 에드윈(어부), 여동생 클로에. 과거 연인 바렌. 배우자 없음. 아들 노먼 피츠, 손주 3명. 직계 5대손 렌 피츠.',relationships:'바렌과 재회·동거한 뒤 임신 사실을 숨기고 떠났다. 렌은 두 사람의 직계 5대손. 조이는 전원에게 존댓말.',speech:'전원에게 존댓말.'});
   up('c8',{family:'조이 콜린스와 바렌 드 프리드리히의 모계 직계 5대손. 아버지는 출생 전 사망, 증조부는 렌 2세 때, 조부는 4세 때, 마지막 가족인 어머니는 5세 때 사망. 전쟁 후 배우자 루나.',relationships:'루나와 결혼해 라우하에서 산다. 조이의 후손임은 알지만 바렌의 혈통이라는 사실과 두 사람의 연애는 처음에는 모른다. 혈통을 발견하는 시점·방법은 미정.'});
   append('extra37','family','아들: 바렌, 디트리히, 펠릭스.');
   append('extra37','history','바렌 부재 중 조이를 투옥하고 고문과 멸시를 가했으며, 전후 재회한 두 사람 사이에 몰래 전령을 보내 조이를 압박했다.');
@@ -91,7 +91,7 @@ function updateChronicleRecords(archive) {
   for(const [id,name,age,race,role,detail] of [['v17_han_seongho','한성호','58세','지구인','건축설계사','차분하고 현실적이며 은근히 유머러스. 요리·등산 취미.'],['v17_elena','엘레나 메르벨','55세','아스테리아 인간 계통','전직 모험가·주부','파르디아 출신 번개 마검사. 서울에 정착했고 지아에게 마법과 검술을 가르쳤다.'],['v17_han_jihoon','한지훈','25세','혼혈','IT 회사원','번개 마력은 있으나 전투에 관심 없음. 게임과 지구 생활 선호.']])addPerson({id,name,age,race,role,era:'후대 길드',country:'대한민국 서울',history:detail,family:'한지아의 가족. 가족 모두 두 세계의 존재를 안다.'});
   const put=(arr,id,title,detail,category)=>{const old=arr.find(x=>x.id===id);const row={id,title,detail,...(category?{category}:{})};if(old)Object.assign(old,row);else arr.push(row);};
   put(archive.events,'after-kaien-04','전후 바렌과 조이의 재회·결별·정략혼',familyStory);
-  put(archive.lore,'addition45','바렌·조이·렌의 혈통',familyStory+' 비교 연표: 조이 -18~70년, 자녀 1~87년, 증조부 33~133년, 조부 65~135년, 어머니 98~136년, 렌 131년 출생.','인물과 관계');
+  put(archive.lore,'addition45','바렌·조이·렌의 혈통',familyStory+' 비교 연표: 조이 -18~70년, 아들 노먼 피츠 1~87년, 증조부 33~133년, 조부 65~135년, 어머니 98~136년, 렌 131년 출생.','인물과 관계');
   put(archive.lore,'added-lore-118','시온과 세라의 종족','둘 다 포르카족이다. 포르카는 1부 이후 약 15년간의 간접 공작으로 몰락하여 2부 이전 멸망했다.','인물과 관계');
   put(archive.lore,'v17_timeline','최신 공식 연표 · 150년','1부 녹스 최초 봉인 0년, 최초 해제 4년, 길의 등불 시작 147년, 2부 150년. 카엘·카이는 기르기오의 직계 5대손. 렌은 바렌·조이의 직계 5대손. 루나의 실제 나이는 미상.','역사와 연표');
   put(archive.lore,'v17_earth','지구와 아스테리아 왕래','지구 1일 = 아스테리아 3일. 양방향 왕래, 물건·화폐 이동, 타인 동반 이동 가능(지아는 타인 동반 가능성을 모른다). 정식 직접 환전기관 없음. 노화·발동 원리 미정.','세계관');
@@ -103,6 +103,16 @@ function updateChronicleRecords(archive) {
     if(row.id==='after-kaien-gap-official-20261123'){row.title='카이엔 이후 150년 — 살아남은 이들의 선택';row.detail=row.detail.replaceAll('500년 동안','150년 동안');}
     if(row.id==='canon-deep-20261123-24')row.detail=row.detail.replaceAll('500년의 간격','150년의 간격');
   }
+
+  // Mobile archive retained the previously confirmed family records absent from desktop.
+  for(const p of [{"id":"canon-norman-pitts","name":"노먼 피츠","era":"500년 전","race":"이누스족","age":"86세에 사망","role":"어부","magic":"","adventure":"","style":"","history":"라우하에서 조이가 19세에 출산한 바렌의 아들. 가족들의 사랑 속에 성장하고 친아버지 정체를 알게 되는 정확한 시점은 미정이다. 귀족 지위를 요구하지 않고 어부로 살며 라우하 출신 여성과 결혼해 자녀 3명을 두었다. 86세에 사망했다(비교 연표 1~87년).\n\n[2026-11-29 최신 확정]\n조이는 신문과 사람들의 대화에서 매일 바렌의 소식을 접했다. 노먼은 누가 봐도 프리드리히 가문의 아이처럼 바렌을 닮았다. 조이는 혈통 노출을 피하고자 노먼의 은발을 검게 염색했으나 푸른 눈과 얼굴 특징은 숨길 수 없었다. 바렌이 76세로 죽던 날 조이는 로브로 모습을 가리고 추모 장소에 갔다. 노먼도 존경하는 용사에게 꽃을 바치러 갔으며 검은 염색 머리에도 바렌을 닮았다. 바렌은 생전에 아들의 존재를 몰랐다. 노먼이 친부를 알게 되는 시점은 미정.","personality":"온순하고 성실하며 다정함.","appearance":"바렌을 닮은 머리카락, 조이를 닮은 눈동자.","relationships":"바렌·조이의 아들, 렌의 선조.","notes":"피츠 성씨는 조이가 지었다.","imageId":"","tags":["주변 인물"],"family":"부모 바렌 드 프리드리히·조이 콜린스. 배우자 라우하 출신 여성, 자녀 3명.","country":"루가르 왕국","speech":"","dialogue":""},{"id":"canon-collins-tobias","name":"토비아스 콜린스","era":"500년 전","race":"이누스족","age":"","role":"어부","magic":"","adventure":"","style":"","history":"조이의 아버지. 과묵하지만 가족을 아끼고 손자의 아기 침대를 만들어 주었다.","personality":"","appearance":"","relationships":"조이의 아버지. 과묵하지만 가족을 아끼고 손자의 아기 침대를 만들어 주었다.","notes":"","imageId":"","tags":["주변 인물"],"family":"콜린스 가족","country":"루가르 왕국","speech":"","dialogue":""},{"id":"canon-collins-rosalin","name":"로잘린 콜린스","era":"500년 전","race":"이누스족","age":"","role":"해산물 상인","magic":"","adventure":"","style":"","history":"조이의 어머니. 임신과 출산을 돌보았다.","personality":"","appearance":"","relationships":"조이의 어머니. 임신과 출산을 돌보았다.","notes":"","imageId":"","tags":["주변 인물"],"family":"콜린스 가족","country":"루가르 왕국","speech":"","dialogue":""},{"id":"canon-collins-edwin","name":"에드윈 콜린스","era":"500년 전","race":"이누스족","age":"","role":"어부","magic":"","adventure":"","style":"","history":"조이의 오빠. 가족 생계와 동생을 도왔다.","personality":"","appearance":"","relationships":"조이의 오빠. 가족 생계와 동생을 도왔다.","notes":"","imageId":"","tags":["주변 인물"],"family":"콜린스 가족","country":"루가르 왕국","speech":"","dialogue":""},{"id":"canon-collins-chloe","name":"클로에 콜린스","era":"500년 전","race":"이누스족","age":"","role":"가족 구성원","magic":"","adventure":"","style":"","history":"조이의 여동생. 밝고 사교적이며 조이와 친밀하고 육아를 도왔다.","personality":"","appearance":"","relationships":"조이의 여동생. 밝고 사교적이며 조이와 친밀하고 육아를 도왔다.","notes":"","imageId":"","tags":["주변 인물"],"family":"콜린스 가족","country":"루가르 왕국","speech":"","dialogue":""}]){const existing=archive.characters.find(x=>x.id===p.id||x.name===p.name);if(existing){const image=existing.imageId;Object.assign(existing,p);if(image)existing.imageId=image;}else addPerson(p);}
+  up('c16',{family:'아내, 두 자녀, 부모. 모두 바르가스가 분노로 살해했다. 이름·나이 미정.',relationships:'가족을 살해했으며 죄책감이나 후회가 없다. 녹스의 다섯 번째 간부.'});
+  append('c16','history','화가 났다는 이유로 아내와 두 자녀, 부모님까지 살해했으며 죄책감이나 후회가 없었다. 구체적인 사건 경위와 가족 이름·나이는 미정.');
+  append('c22','history','라우하 출신 재봉사로 아들 노먼을 가족의 도움을 받아 키웠다. 노먼의 은발을 검게 염색해 혈통의 노출을 피했고, 바렌의 소식을 신문으로 접했다. 노먼은 바렌을 닮은 은발·푸른 눈의 아들이다.');
+  append('c2','history','바렌은 19세에 엘레오노라와 정략결혼하고 21세에 첫 자녀를 얻었다. 76세에 노환으로 사망했다. 엘레오노라는 이듬해 회고록을 출간했다. 바렌은 노먼의 존재를 평생 몰랐다.');
+  append('c8','family','직계 조상 노먼 피츠는 바렌과 조이의 아들이다.');
+  if(Array.isArray(archive.relationships)){/* relationship data is managed separately by the existing renderer */}
+
   const staffNames = ['지아 메르벨','로웬 하르트','에린 로웰','마레트 에스카르','테오 바실','에반 로르크','미레나 벨라','에드릭 벨몬트'];
   for (const person of archive.characters) {
     if (staffNames.includes(person.name) && person.era==='500년 후') person.era='후대 길드';
