@@ -42,6 +42,48 @@ function reviseChronicleText(value) {
   for (const [before, after] of chronicleCorrections) value = value.replaceAll(before, after);
   return value;
 }
+// v22 approved character profiles. Shared by mobile, desktop, and restored local records.
+const chronicleProfilesV22 = [
+  ["c1", 182, "76", "ENFP", "계획을 꼼꼼히 세우기보다 상황에 맞춰 즉흥적으로 행동한다.", ""],
+  ["c2", 182, "80", "ISTJ", "", "근육형 체격이다."],
+  ["c3", 186, "약 100", "ESTP", "", "체중의 상당 부분은 발달한 근육에서 비롯된다."],
+  ["c4", 167, "57", "ESTJ", "", ""],
+  ["c5", 175, "58", "INTJ", "", ""],
+  ["c6", 181, "73", "ENFJ", "", ""],
+  ["c7", 176, "63", "INTP", "", "마른 편이다."],
+  ["c8", 181, "70", "ISFP", "", ""],
+  ["c9", 173, "56", "ENTJ", "", ""],
+  ["c10", 180, "56", "INFJ", "평소 소식하며 기분이 좋지 않을 때 식사를 거르는 버릇이 있다.", "매우 마른 체격이지만 단련된 근육이 있고 완력이 강하다."],
+  ["c11", 161, "44", "INFP", "", ""],
+  ["c12", 163, "50", "INFJ", "", ""],
+  ["c13", 165, "48", "ESFP", "", "2부 외형 19세 기준. 마른 편이며 근육질보다는 부드러운 체형이다."],
+  ["c14", 158, "44", "ENFP", "", ""],
+  ["c22", 161, "50", "ISFJ", "", ""],
+];
+const chronicleProfileCorrectionsV22 = [
+  ["정확한 키와 체형 수치는 미확정.", ""],
+  ["키와 나머지 얼굴 세부는 확인된 기록에 없다.", "나머지 얼굴 세부는 확인된 기록에 없다."],
+  ["머리색·눈동자색·정확한 신장은 현재 확인된 자료에 없다.", "머리색·눈동자색은 현재 확인된 자료에 없다."],
+  ["신장·세부 체형은 이 파일에서 확인되지 않았다.", ""],
+  ["정확한 신장은 확인되지 않았다.", ""],
+  ["시온 다음으로 마른 남성 영웅. 정확한 체중은 미정.", ""],
+  ["남성 영웅 중 가장 마른 체형. 정확한 체중은 미정이며 강한 완력은 유지한다.", ""],
+];
+function applyChronicleProfilesV22(characters) {
+  for (const [id, height, weight, mbti, behavior, body] of chronicleProfilesV22) {
+    const p=characters.find(row=>row.id===id);
+    if(!p)continue;
+    let appearance=String(p.appearance||'');
+    for(const [before,after] of chronicleProfileCorrectionsV22)appearance=appearance.replaceAll(before,after);
+    appearance=appearance.replace(/(?:키|몸무게): (?:약 )?\d+(?:\.\d+)?(?:cm|kg)\.\s*/g,'');
+    if(body)appearance=appearance.replaceAll(body,'');
+    p.appearance=('키: '+height+'cm. 몸무게: '+weight+'kg.'+(body?' '+body:'')+'\n'+appearance.trim()).trim();
+    let personality=String(p.personality||'').replace(/(?:^|\n)MBTI: [A-Z]{4}\.\s*/g,'');
+    if(behavior)personality=personality.replaceAll(behavior,'').trim();
+    p.personality='MBTI: '+mbti+'.\n'+personality.trim()+(behavior?'\n'+behavior:'');
+  }
+}
+
 function updateChronicleRecords(archive) {
   const records = [...archive.characters, ...archive.events, ...archive.lore, ...archive.regions, archive.guild];
   for (const record of records) {
@@ -78,10 +120,7 @@ function updateChronicleRecords(archive) {
   up('c12',{speech:'2부 인물에게 반말, 1부 인물에게 존댓말. 아리아는 스승님(판타지 저택 기준).'});
   append('c10','history','시온이 버림받았을 때 세라는 8세였다. 죽은 사람의 영혼(귀신)을 보거나 대화하는 능력은 폐기되었다. 악마 감각과 구마, 금속 무기 소환 및 도끼 전투는 유지한다.');
   append('c11','history','시온이 11세에 버림받았을 때 세라는 8세였고 자발적으로 오빠를 따라갔다.');
-  change('c5','appearance',s=>s.replace(/키: 175cm\.(?! 몸무게:)/,'키: 175cm. 몸무게: 54kg.').replace('마력이 많아 노화가 느리지만 불로불사는 아니다.','시간의 탑에서 약 100년간 육체 시간이 멈췄다. 마력량 때문이 아니며 불로불사도 아니다.'));
-  change('c11','appearance',s=>s.replace('신장·세부 체형은 이 파일에서 확인되지 않았다.','키: 158cm. 몸무게: 42kg.'));
-  append('c7','appearance','시온 다음으로 마른 남성 영웅. 정확한 체중은 미정.');
-  append('c10','appearance','남성 영웅 중 가장 마른 체형. 정확한 체중은 미정이며 강한 완력은 유지한다.');
+  change('c5','appearance',s=>s.replace('마력이 많아 노화가 느리지만 불로불사는 아니다.','시간의 탑에서 약 100년간 육체 시간이 멈췄다. 마력량 때문이 아니며 불로불사도 아니다.'));
   change('c12','history',s=>s.replaceAll('500년 동안','약 150년 동안'));
   change('c13','family',s=>s.replace('500년 전 연인: 카이엔 아르벨라제.','1부 짝사랑 대상: 카이엔 아르벨라제. 두 사람은 연인이 아니었다.'));
   append('c13','history','1부 종결 시 15세, 봉인 4년 후 19세에 녹스를 깨우고 노화가 멈췄으며 2부 실제 나이는 165세다. 약 146년은 노화 정지 기간이며 정신 지배 기간과 동일하지 않다.');
@@ -175,6 +214,7 @@ function updateChronicleRecords(archive) {
     ['v21_spirits','정령 · v21','자연과 속성의 마력이 응집되어 탄생한 생명체. 모든 속성에 대응할 수 있고 선악과 지능은 개체별로 다르다. 교감과 계약으로 협력하며 마력 소진 시 자연으로 돌아가 재형성될 수 있다.','마법과 존재'],
     ['v21_generals','녹스 간부 합류 연표 · v21','최초 봉인 0년 기준 모르텐 -160년(15세), 벨로스 -115년(18세), 바르가스 -65년(43세), 세르칸 -45년(22세), 네르시아 -20년(27세), 에일린 +4년(19세). 간부가 된 것만으로 악마가 되는 것은 아니다.','역사와 연표']
   ]){const old=archive.lore.find(x=>x.id===id);const rec={id,title,detail,category};if(old)Object.assign(old,rec);else archive.lore.unshift(rec);}
+  applyChronicleProfilesV22(archive.characters);
   for (const entry of chronicleSections.flat()) {
     const existing = archive.lore.find(old => old.id === entry.id); if (!existing) archive.lore.unshift({...entry}); else if (entry.id === 'chronicle-11-25-0-0' || entry.id === 'chronicle-11-25-0-1' || entry.id === 'chronicle-11-25-2-0') Object.assign(existing,entry);
   }
@@ -477,6 +517,10 @@ render = function renderArchiveEdition(){
   if (['home','lore','guild','regions','timeline','stories'].includes(page)) {
     const base=location.pathname.includes('/pc/')?'../':'./';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v21 공식 확정 · 2026-12-15</h3><p>본편 합류 정정, 간부 연표, 엘프·악마·정령 및 길드 의뢰 규칙.</p><p><a class="btn" href="'+base+'world-v21.html">v21 확정 설정 열람</a></p></section>');
+  }
+  if (['home','lore'].includes(page) || (page==='characters'&&!selected)) {
+    const base=location.pathname.includes('/pc/')?'../':'./';
+    $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v22 공식 확정 · 인물 프로필</h3><p>영웅 13인과 루비·조이의 키, 몸무게, MBTI.</p><p><a class="btn" href="'+base+'world-v22.html">15인 프로필 표 보기</a></p></section>');
   }
   protectLunaOrigin();
   displayNovelEras($('#main'));
