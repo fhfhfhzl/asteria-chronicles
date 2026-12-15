@@ -2,7 +2,7 @@
 const chronicleChapters = [
   ['화폐와 모험가 허가', [
     ['골드·실버·코퍼', '금화는 골드, 은화는 실버, 동화는 코퍼로 쓴다. 카르세노의 금융 조합은 환전과 신용 거래를 맡는다. 공통 교역 환산 기준은 1골드=100실버=10,000코퍼. 국가별 환율 및 도시별 개별 물가는 미정이다.'],
-    ['등록비 10골드 · v20', '두 시대 모두 만 16세 이상, 등록비 10골드, S급 이상 몬스터 1마리 또는 B급 이상 100마리 토벌 증명 중 하나가 필요하다. 단독·파티 모두 인정하며 균등 기여도는 100%/인원수, 공격·방어·치유·정찰·지원 등 역할을 종합한다. 카이엔은 비용을 다 마련하지 못해 등록하지 못할 뻔했고 바렌이 부족분을 보탰다. 허가가 없어도 여행과 자발적 구조는 가능하다. 마력 총량, 모험 실무 등급, 의뢰 위험도, 허가 요건을 따로 기록한다. 모험 등급 명칭에는 옛 4단계와 F~SS 기록이 병존한다.']
+    ['등록비 10골드 · v20', '두 시대 모두 만 16세 이상, 등록비 10골드, S급 이상 몬스터 1마리 또는 B급 이상 100마리 토벌 증명 중 하나가 필요하다. 단독·파티 모두 인정하며 균등 기여도는 100%/인원수, 공격·방어·치유·정찰·지원 등 역할을 종합한다. 카이엔은 비용을 다 마련하지 못해 등록하지 못할 뻔했고 바렌이 부족분을 보탰다. 정식 등록 없이도 길드 의뢰 수행, 여행과 자발적 구조가 가능하다. 마력 총량, 모험 실무 등급, 의뢰 위험도, 허가 요건을 따로 기록한다. 1부에는 모험 등급 제도가 없고 후대는 F~SS를 사용한다.']
   ]],
   ['생활과 길의 등불', [
     ['교통과 길 정보', '도보·말·마차·배의 소요 시간과 악천후 단절 구간을 노선별로 기록한다. 역참과 여관은 관측자와 확인 시점을 전한다. 어제 보행자가 건넌 다리도 오늘 짐마차에는 폐쇄될 수 있다.'],
@@ -138,6 +138,43 @@ function updateChronicleRecords(archive) {
   for (const person of archive.characters) {
     if (staffNames.includes(person.name) && person.era==='500년 후') person.era='후대 길드';
   }
+  // v21: approved corrections override older profile and archive entries.
+  const v21Append=(row,key,txt)=>{if(row && !String(row[key]||'').includes(txt))row[key]=[row[key],txt].filter(Boolean).join('\n');};
+  for(const row of [...archive.characters,...archive.events,...archive.lore,archive.guild]){
+    for(const key of Object.keys(row)){
+      if(typeof row[key]!=='string')continue;
+      row[key]=row[key].replaceAll('아르준의 3년간 국정 운영','아르준의 2년간 국정 운영').replaceAll('아샤·아르준의 3년간 국정 운영','아샤·아르준의 2년간 국정 운영');
+      if(/아르준|국정/.test(row[key]))row[key]=row[key].replace(/(?:약 )?3년( 동안|간) (국정|정치·행정|행정·정치|공부와 회의)/g,'2년$1 $2');
+    }
+  }
+  const erin=archive.characters.find(p=>p.name==='에린 로웰');
+  if(erin){erin.race='세피라족(엘프)';v21Append(erin,'appearance','뾰족한 엘프 귀.');}
+  for(const [id,race] of [['c5','세라핀족(엘프)'],['c13','에르디야족(엘프)'],['c19','세피라족(엘프)'],['c20','에르디야족 계통(엘프)']])up(id,{race});
+  v21Append(get('c2'),'appearance','머리색: 은발.');
+  v21Append(get('c12'),'notes','정식 모험가 등록 없이 길드 의뢰를 수행했다.');
+  v21Append(get('c11'),'notes','정령을 돌보는 것이 취미다.');
+  v21Append(get('c10'),'notes','구마사는 악마 감지·민간인 보호·정신 지배와 저주 해제·퇴치와 봉인·사건 조사를 담당한다. 망자 영혼 감지와 별개다.');
+  for(const [id,year,age,order,motive] of [
+    ['c20',160,15,1,'자유와 유희를 위해 합류했으며 녹스를 맹목적으로 숭배하지 않는다.'],
+    ['c18',115,18,2,'기억·감정·자유의지 통제의 연구와 호기심으로 합류했다.'],
+    ['c16',65,43,3,'끝없는 싸움을 약속받아 합류했다. 파르디아 출생, 루가르 군대에서 활동했다.'],
+    ['c17',45,22,4,'제한 없는 생명 연구를 위해 합류했다.'],
+    ['c19',20,27,5,'재능을 인정받아 합류했고 존경이 일방적인 사랑으로 바뀌었다.']
+  ]){
+    const p=get(id);if(!p)continue;
+    p.age='외형 '+age+'세 / 봉인 '+year+'년 전 합류';
+    for(const k of ['appearance','notes','history'])if(typeof p[k]==='string')p[k]=p[k].replace(/본편 현재 실제 나이 약 \d+세\.?/g,'').replace(/실제(?: 나이)?(?: 약)? \d+세/g,'실제 연령은 v21 합류 연표 기준');
+    v21Append(p,'notes','v21 제'+order+' 간부 · 봉인 약 '+year+'년 전 합류, '+age+'세에 노화 정지. '+motive);
+  }
+  v21Append(get('c13'),'notes','6번째 간부로 봉인 4년 후 비자발적으로 편입. 2부 카엘·렌과 첫 만남은 바르가스전 이후.');
+  const t3=archive.events.find(e=>e.id==='t3');if(t3){t3.title='1부 시작 · 에일린의 합류';v21Append(t3,'detail','아리아와 루나는 본편 시작 전 이미 합류했다. 에일린이 일곱 번째 동료가 된다.');}
+  v21Append(archive.guild,'adventureRules','1부에는 모험 등급 제도가 없고 후대는 F~SS를 사용한다. 정식 등록 없이도 길드 의뢰 수행이 가능하다.');
+  for(const [id,title,detail,category] of [
+    ['v21_elves','엘프 계열 · v21','엘프는 여러 종족을 아우르는 분류. 에르디야족은 멸망했으며 모르텐과 에일린은 예외적 생존자. 세라핀족과 세피라족은 현존 엘프 계열. 네코라족은 멸망한 수인 계열. 에린 로웰은 세피라족 엘프.','종족'],
+    ['v21_demons','악마와 구마 · v21','악마는 존재의 본질이 악한 의지에 의해 변질된 상태의 분류. 선천적 악마와 특수한 조건을 통한 변질이 가능하나 단순 악행·불로·지배만으로 악마가 되지 않는다. 구마는 영혼 감지와 구별한다.','마법과 존재'],
+    ['v21_spirits','정령 · v21','자연과 속성의 마력이 응집되어 탄생한 생명체. 모든 속성에 대응할 수 있고 선악과 지능은 개체별로 다르다. 교감과 계약으로 협력하며 마력 소진 시 자연으로 돌아가 재형성될 수 있다.','마법과 존재'],
+    ['v21_generals','녹스 간부 합류 연표 · v21','최초 봉인 0년 기준 모르텐 -160년(15세), 벨로스 -115년(18세), 바르가스 -65년(43세), 세르칸 -45년(22세), 네르시아 -20년(27세), 에일린 +4년(19세). 간부가 된 것만으로 악마가 되는 것은 아니다.','역사와 연표']
+  ]){const old=archive.lore.find(x=>x.id===id);const rec={id,title,detail,category};if(old)Object.assign(old,rec);else archive.lore.unshift(rec);}
   for (const entry of chronicleSections.flat()) {
     const existing = archive.lore.find(old => old.id === entry.id); if (!existing) archive.lore.unshift({...entry}); else if (entry.id === 'chronicle-11-25-0-0' || entry.id === 'chronicle-11-25-0-1' || entry.id === 'chronicle-11-25-2-0') Object.assign(existing,entry);
   }
@@ -436,6 +473,10 @@ render = function renderArchiveEdition(){
   if (['home','lore','guild','regions'].includes(page)) {
     const base = location.pathname.includes('/pc/') ? '../' : './';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>세계관 확장 · v20 통합 검토</h3><p>확인된 종족·국가 문화·생활·경제·제도 설정을 정리했습니다. 미복원 및 충돌 항목은 검토 중입니다.</p><p><a class="btn" href="'+base+'world-v20.html">v20 세계관 확장 열람</a></p></section>');
+  }
+  if (['home','lore','guild','regions','timeline','stories'].includes(page)) {
+    const base=location.pathname.includes('/pc/')?'../':'./';
+    $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v21 공식 확정 · 2026-12-15</h3><p>본편 합류 정정, 간부 연표, 엘프·악마·정령 및 길드 의뢰 규칙.</p><p><a class="btn" href="'+base+'world-v21.html">v21 확정 설정 열람</a></p></section>');
   }
   protectLunaOrigin();
   displayNovelEras($('#main'));
