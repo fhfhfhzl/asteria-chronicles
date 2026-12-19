@@ -752,3 +752,45 @@ render();
  });
  render();
 })();
+
+/* Visual overview and concise, spoiler-conscious chronology. */
+(() => {
+ const previous=render;
+ const style=document.createElement('style');
+ style.textContent='.era-overview{margin:20px 0}.era-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.era-step{background:#182638;border:1px solid #35465b;border-radius:12px;padding:16px;overflow:hidden}.era-step strong{display:block;color:#e5cc99;font-size:24px}.era-step h4{margin:8px 0}.era-step p{font-size:14px;line-height:1.65}.era-portraits{display:flex;gap:6px;margin:12px 0}.era-portraits .portrait{width:72px;height:96px;flex:0 0 72px;border-radius:8px;overflow:hidden;background:#101824;display:grid;place-items:center}.era-portraits img{width:100%;height:100%;object-fit:cover}.era-full{margin-top:20px}.era-full>summary{cursor:pointer;padding:16px;color:#e5cc99;font-weight:700}.work-portraits{display:flex;gap:8px;overflow:hidden}.work-portraits .portrait{flex:1;min-width:0;aspect-ratio:3/4;max-height:190px;overflow:hidden;border-radius:8px;background:#101824;display:grid;place-items:center}.work-portraits img{width:100%;height:100%;object-fit:cover}';
+ document.head.append(style);
+ const find=name=>data.characters.find(c=>c.name===name)||data.characters.find(c=>c.name.startsWith(name));
+ function portraits(names,cls){
+   return '<div class="'+cls+'">'+names.map(find).filter(Boolean).map(c=>'<div class="portrait" data-character="'+esc(c.id)+'" title="'+esc(c.name)+'">'+portraitFor(c)+'</div>').join('')+'</div>';
+ }
+ function overview(){
+   const rows=[
+    ['고대','구세계와 신들','구세계가 멸망한 뒤 신들은 생명을 직접 해치지 않기로 합의했다.',[]],
+    ['0년','1부 · 최초 봉인','마왕과 맞선 영웅들의 시대. 녹스가 처음 봉인된다.',['카이엔 아르벨라제','바렌 드 프리드리히']],
+    ['4년','봉인 해제','최초 봉인으로부터 4년 후 녹스의 봉인이 해제된다.',[]],
+    ['147년','프리퀄 · 길의 등불','지아가 벨로른의 길드를 인수한다. 2부 시작 3년 전.',['지아','레온 애쉬포드']],
+    ['150년','2부 · 새로운 영웅','카엘과 새로운 동료들의 이야기가 펼쳐진다.',['카엘 아르벨라제','렌 피츠']]
+   ];
+   const el=document.createElement('section');el.className='era-overview';
+   el.innerHTML='<h3>한눈에 보는 아스테리아 연대기</h3><p class="minor">최초 봉인을 0년으로 삼은 비교 연표 · 신력과 별개</p><div class="era-track">'+rows.map(([year,title,detail,names])=>'<article class="era-step"><strong>'+year+'</strong><h4>'+title+'</h4>'+portraits(names,'era-portraits')+'<p>'+detail+'</p></article>').join('')+'</div>';
+   return el;
+ }
+ render=function(){
+   previous();
+   const main=document.querySelector('#main');if(!main)return;
+   if(page==='timeline'){
+     const original=Array.from(main.children);
+     const full=document.createElement('details');full.className='panel era-full';
+     const summary=document.createElement('summary');summary.textContent='전체 상세 연대기 열기 · 스포일러 포함';full.append(summary);
+     original.slice(1).forEach(el=>full.append(el));
+     main.append(overview(),full);
+   }
+   if(page==='home'){
+     const tiles=main.querySelectorAll('.work-landing .work-tile');
+     if(tiles[0])tiles[0].querySelector('h2')?.insertAdjacentHTML('afterend',portraits(['카이엔 아르벨라제','카엘 아르벨라제','루나'],'work-portraits'));
+     if(tiles[1])tiles[1].querySelector('h2')?.insertAdjacentHTML('afterend',portraits(['지아','레온 애쉬포드'],'work-portraits'));
+     const quick=main.querySelector('.work-quick');if(quick){const o=overview();const link=document.createElement('button');link.className='btn';link.dataset.page='timeline';link.textContent='전체 연대기 보기';o.append(link);quick.after(o);}
+   }
+ };
+ render();
+})();
