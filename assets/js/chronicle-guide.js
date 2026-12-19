@@ -896,3 +896,6 @@ render();
 
 /* Confirmed appearance references, 2026-12-18. */
 (()=>{const refs=[["카이엔","이도현","세븐틴 민규"],["바렌","김영대","더보이즈 주연"],["카르코","안보현","몬스타엑스 셔누"],["카엘","송강","엔하이픈 성훈"],["카이","이현우","투모로우바이투게더 수빈"],["렌","우도환","에이티즈 산"],["시온","이준기, 김재욱","장현승"],["로제","김세정","트와이스 지효"],["아리아","김태리","레드벨벳 아이린"],["아샤","서예지","있지 예지"],["세라","김유정","엔믹스 설윤"],["루나","아이유","레드벨벳 웬디, 트와이스 나연"],["에일린","문가영, 고윤정","아이브 장원영"],["루비","김슬기","레드벨벳 예리"],["조이","박보영","츄"],["오스윈","마동석","백호"],["엘레오노라","김지원","소녀시대 서현"]];const prev=characterDetails;characterDetails=function(c){prev(c);const row=refs.find(x=>c.name===x[0]||c.name.startsWith(x[0]+' '));if(!row)return;const area=document.querySelector('#main .text-areas');const panel=Array.from(area?.children||[]).find(el=>el.querySelector('h4')?.textContent==='외형 상세');if(panel)panel.insertAdjacentHTML('beforeend','<h5>외모 모티브 · 배우</h5><p>'+esc(row[1])+'</p><h5>외모 모티브 · 아이돌</h5><p>'+esc(row[2])+'</p>');};render();})();
+
+/* Confirmed sibling age and existing portrait link. */
+(()=>{const prev=render;render=function(){const c=data.characters.find(x=>x.id==='extra_28'||x.name==='기르기오 아르벨라제');if(c){c.age='30세 (카이엔 18세 기준, 12살 연상)';}prev();};render();})();
