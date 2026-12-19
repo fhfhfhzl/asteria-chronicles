@@ -928,3 +928,6 @@ const related=document.createElement('div');related.className='atlas-related';if
 panel.append(tabs,...Object.values(panes));const show=()=>{if(!panes[active])active='overview';for(const [id,node] of Object.entries(panes))node.hidden=id!==active;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.atlasTab===active));};show();
 };render();
 })();
+
+/* Independent atlas card heights. */
+(()=>{const style=document.createElement('style');style.textContent='.atlas-grid,.atlas-related,.city-grid{align-items:start!important;grid-auto-rows:auto!important}.atlas-card,.atlas-related .char-card,.city-grid>*,.atlas-city{align-self:start!important;height:auto!important;min-height:0!important}.atlas-card{justify-content:flex-start}';document.head.append(style);})();
