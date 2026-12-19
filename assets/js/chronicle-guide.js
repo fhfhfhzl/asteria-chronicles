@@ -608,3 +608,44 @@ if (eraDialog && typeof MutationObserver === 'function') {
   const eraDialogObserver = new MutationObserver(() => displayNovelEras(eraDialog));
   eraDialogObserver.observe(eraDialog, {childList: true, subtree: true});
 }
+
+/* Shared archive navigation: character sections, preserving original records. */
+const archiveRenderV24 = render;
+const archiveCharacterTabs = new Map();
+render = function(){
+  archiveRenderV24();
+  const main=document.querySelector('#main');
+  if(!main)return;
+  if(page==='characters' && selected){
+    const area=main.querySelector('.text-areas');
+    if(area && area.children.length){
+      const groups=[['성격·말투',/성격|말투|대표 대사/],['외모·복장',/외형|복장|외모/],['일대기',/역사|일대기|과거/],['전투 능력',/전투|능력/],['인간관계',/가족|혈연|혼인|관계/],['기타 설정',/.*/]];
+      const panels=Array.from(area.children);
+      const assigned=panels.map(el=>groups.findIndex(([,re])=>re.test(el.querySelector('h4')?.textContent||'')));
+      const available=groups.map((g,i)=>i).filter(i=>assigned.includes(i));
+      const nav=document.createElement('nav');
+      nav.className='character-section-tabs';nav.setAttribute('aria-label','인물 상세 정보');
+      nav.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:18px 0';
+      area.before(nav);
+      function activate(index){
+        archiveCharacterTabs.set(selected,index);
+        panels.forEach((el,i)=>{el.hidden=assigned[i]!==index;el.style.display=assigned[i]===index?'':'none';});
+        Array.from(nav.children).forEach(btn=>{const on=Number(btn.dataset.section)===index;btn.setAttribute('aria-pressed',String(on));btn.style.borderColor=on?'#e0bd7d':'';btn.style.fontWeight=on?'700':'';});
+      }
+      for(const i of available){
+        const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.dataset.section=i;btn.textContent=groups[i][0];btn.addEventListener('click',()=>activate(i));nav.append(btn);
+      }
+      const remembered=archiveCharacterTabs.get(selected);
+      activate(available.includes(remembered)?remembered:available[0]);
+    }
+  }
+  if(page==='home'||page==='lore'){
+    const base=location.pathname.includes('/pc/')?'../':'./';
+    const section=document.createElement('section');section.className='panel guide-reading';
+    section.innerHTML='<h3>최신 설정 · v24</h3><p>본편 공통 설정과 신의 저택 전용 기록을 분리했습니다.</p><p><a class="btn" href="'+base+'world-v24.html">v24 추가 설정</a> <a class="btn" href="'+base+'ASTERIA_통합설정집_v24.md">통합설정집</a></p>';
+    main.prepend(section);
+    const older=Array.from(main.querySelectorAll('.guide-reading')).filter(el=>/^v2[0-3]|^세계관 확장 · v20/.test(el.querySelector('h3')?.textContent||''));
+    if(older.length){const d=document.createElement('details');d.className='panel';const summary=document.createElement('summary');summary.textContent='이전 설정집 및 변경 이력';d.append(summary);older[0].before(d);older.forEach(el=>d.append(el));}
+  }
+};
+render();
