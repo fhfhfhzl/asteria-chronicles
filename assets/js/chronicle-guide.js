@@ -886,8 +886,8 @@ render();
  portraitFor=function(c){
    if(/^(로웬 하르트|마레트 에스카르)$/.test(c.name)){
      const uploaded=images[c.imageId||''];
-     if(uploaded&&c.imageId&&String(c.imageId).startsWith('guild-corrected-'))return '<img src="'+esc(uploaded)+'" alt="'+esc(c.name)+'" loading="lazy">';
-     return '<span class="portrait-pending">새 초상화 준비 중</span>';
+     if(uploaded&&c.imageId)return '<img src="'+esc(uploaded)+'" alt="'+esc(c.name)+'" loading="lazy">';
+     const file=c.name==='로웬 하르트'?'rowen-hart.webp':'maret-escar.webp';return '<img src="'+esc(new URL('../images/'+file,document.querySelector('script[src*="chronicle-guide.js"]').src).href)+'" alt="'+esc(c.name)+'" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'초상화 등록 대기\'))">';
    }
    return previous(c);
  };
