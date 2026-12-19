@@ -885,3 +885,17 @@ render();
  };
  render();
 })();
+
+/* Reject known incorrect royal portraits for these guild employees. */
+(() => {
+ const previous=portraitFor;
+ portraitFor=function(c){
+   if(/^(로웬 하르트|마레트 에스카르)$/.test(c.name)){
+     const uploaded=images[c.imageId||''];
+     if(uploaded&&c.imageId&&String(c.imageId).startsWith('guild-corrected-'))return '<img src="'+esc(uploaded)+'" alt="'+esc(c.name)+'" loading="lazy">';
+     return '<span class="portrait-pending">새 초상화 준비 중</span>';
+   }
+   return previous(c);
+ };
+ render();
+})();
