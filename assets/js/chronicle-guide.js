@@ -649,3 +649,35 @@ render = function(){
   }
 };
 render();
+
+/* Korean IME: keep the original input mounted until composition commits. */
+(() => {
+  const ids = new Set(['charSearch','loreSearch','combatSearch','relSearch','monsterSearch']);
+  const composing = new WeakSet();
+  const pending = new WeakMap();
+  document.addEventListener('compositionstart', e => {
+    if(ids.has(e.target.id)) composing.add(e.target);
+  }, true);
+  document.addEventListener('input', e => {
+    if(!ids.has(e.target.id)) return;
+    if(e.isComposing || composing.has(e.target)) {
+      e.stopImmediatePropagation();
+      return;
+    }
+    if(pending.has(e.target)) {
+      clearTimeout(pending.get(e.target));
+      pending.delete(e.target);
+    }
+  }, true);
+  document.addEventListener('compositionend', e => {
+    const field=e.target;
+    if(!ids.has(field.id)) return;
+    composing.delete(field);
+    // Some browsers emit a final input event, others only compositionend.
+    const timer=setTimeout(()=>{
+      pending.delete(field);
+      if(field.isConnected) field.dispatchEvent(new Event('input',{bubbles:true}));
+    },0);
+    pending.set(field,timer);
+  }, true);
+})();
