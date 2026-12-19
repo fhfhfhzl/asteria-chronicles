@@ -794,3 +794,27 @@ render();
  };
  render();
 })();
+
+/* Independent ruins are not part of any national atlas. */
+(() => {
+ const original=independentRuinsCard;
+ const ruinsName='리엔느 옛터';
+ independentRuinsCard=function(){
+   return regionFilter==='전체'||regionFilter===ruinsName?original():'';
+ };
+ const previous=render;
+ render=function(){
+   previous();
+   if(page!=='regions')return;
+   const field=document.querySelector('#regionFilter');
+   if(!field)return;
+   if(!Array.from(field.options).some(o=>o.value===ruinsName))field.add(new Option(ruinsName,ruinsName));
+   field.value=regionFilter;
+   const count=field.parentElement.querySelector('.minor');
+   if(count){
+     if(regionFilter===ruinsName)count.textContent='독립 옛터 1곳';
+     else if(regionFilter==='전체')count.textContent=data.regions.length+'개 지역 · 독립 옛터 1곳';
+   }
+ };
+ render();
+})();
