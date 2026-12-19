@@ -681,3 +681,42 @@ render();
     pending.set(field,timer);
   }, true);
 })();
+
+/* Compact navigation, shared by desktop and mobile. Keep existing page buttons and handlers. */
+(() => {
+ const previous=render;
+ const opened=new Map();
+ const groups=[
+ ['작품과 인물',['stories','characters','relations']],
+ ['세계관 도감',['map','regions','gods','monsters','combat','timeline','guild']],
+ ['설정 자료실',['lore','manage']]
+ ];
+ function organize(){
+   const nav=document.querySelector('#nav');if(!nav)return;
+   const buttons=Array.from(nav.querySelectorAll('button[data-page]'));
+   if(!buttons.length)return;
+   const byKey=new Map(buttons.map(b=>[b.dataset.page,b]));
+   const home=byKey.get('home');
+   const fragment=document.createDocumentFragment();
+   if(home)fragment.append(home);
+   const used=new Set(['home']);
+   for(const [title,keys] of groups){
+     const items=keys.map(k=>byKey.get(k)).filter(Boolean);
+     if(!items.length)continue;
+     const group=document.createElement('details');group.className='archive-nav-group';
+     group.open=items.some(b=>b.classList.contains('active'))||opened.get(title)===true;
+     const summary=document.createElement('summary');summary.textContent=title;
+     group.append(summary);
+     for(const button of items){used.add(button.dataset.page);group.append(button);}
+     group.addEventListener('toggle',()=>opened.set(title,group.open));
+     fragment.append(group);
+   }
+   for(const b of buttons)if(!used.has(b.dataset.page))fragment.append(b);
+   nav.replaceChildren(fragment);
+   const base=location.pathname.includes('/pc/')?'../':'./';
+   const link=document.createElement('a');link.className='archive-v24-link';link.href=base+'world-v24.html';link.textContent='최신 설정 · v24';nav.append(link);
+ }
+ const style=document.createElement('style');style.textContent='.archive-nav-group{border:0;margin:4px 0}.archive-nav-group>summary{cursor:pointer;padding:12px 10px;font-weight:700;color:#e5cc99;font-size:14px}.archive-nav-group>button{display:block;width:100%;text-align:left;padding-left:24px!important}.archive-v24-link{display:block;padding:12px 10px;color:#e5cc99;font-size:13px;text-decoration:none}.archive-nav-group>summary:focus-visible,.archive-v24-link:focus-visible{outline:2px solid #e5cc99;outline-offset:2px}';document.head.append(style);
+ render=function(){previous();organize();};
+ organize();
+})();
