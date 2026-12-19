@@ -720,3 +720,35 @@ render();
  render=function(){previous();organize();};
  organize();
 })();
+
+/* Work-specific landing pages, using the same character records as the archive. */
+(() => {
+ const previous=render;
+ const style=document.createElement('style');
+ style.textContent='.work-landing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:20px 0}.work-tile{padding:24px;border:1px solid #35465b;border-radius:14px;background:linear-gradient(145deg,#202f43,#14202e);display:flex;flex-direction:column;gap:12px}.work-tile h2{font-size:clamp(21px,3vw,30px);line-height:1.35;color:#e5cc99;margin:0}.work-tile p{line-height:1.7;margin:0}.work-tile .actions{margin-top:auto}.work-intro{padding:24px 0 8px}.work-intro h2{font-size:clamp(28px,5vw,42px);margin:8px 0}.work-quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.work-tile .btn{white-space:normal}.guild-work-header{margin-bottom:20px}';
+ document.head.append(style);
+ function workHome(main){
+   const oldHero=main.querySelector('.hero');
+   if(!oldHero)return;
+   const intro=document.createElement('section');intro.className='work-intro';
+   intro.innerHTML='<span class="eyebrow">ASTERIA WORLD ARCHIVE</span><h2>아스테리아의 이야기</h2><p>150년을 잇는 영웅들의 기록과, 그 세계에서 살아가는 사람들의 일상.</p>';
+   const tiles=document.createElement('div');tiles.className='work-landing';
+   tiles.innerHTML='<article class="work-tile"><span class="eyebrow">MAIN STORY · 본편</span><h2>아스테리아 연대기</h2><p>150년 전과 후, 두 시대의 영웅들이 마왕과 맞서는 판타지 이야기.</p><div class="actions"><button class="btn primary" data-page="stories">본편 이야기</button><button class="btn" data-page="characters">인물 도감</button></div></article><article class="work-tile"><span class="eyebrow">PREQUEL · 프리퀄</span><h2>실연당하고 이 세계 길드장이 되었습니다.</h2><p>2부 시작 3년 전, 벨로른의 길의 등불. 지아와 직원들, 모험가들이 함께 만드는 일상과 모험.</p><div class="actions"><button class="btn primary" data-work-guild>작품 페이지</button><button class="btn" data-work-guild-people>등장인물</button></div></article>';
+   oldHero.replaceWith(intro,tiles);
+   const quick=document.createElement('div');quick.className='work-quick';quick.innerHTML='<button class="btn" data-page="map">대륙 지도</button><button class="btn" data-page="regions">국가·도시</button><button class="btn" data-page="gods">신과 신계</button><button class="btn" data-page="monsters">몬스터</button><button class="btn" data-page="relations">인물 관계</button>';
+   tiles.after(quick);
+ }
+ function guildLanding(main){
+   const box=document.createElement('section');box.className='work-tile guild-work-header';
+   box.innerHTML='<span class="eyebrow">PREQUEL · 작품 안내</span><h2>실연당하고 이 세계 길드장이 되었습니다.</h2><p>파르디아 벨로른 · 본편 2부 시작 3년 전</p><p>실연 후 길드를 인수한 지아의 길드 운영과 일상, 코미디, 모험 이야기.</p><div class="actions"><button class="btn primary" data-work-guild-people>길드 소설 등장인물</button><button class="btn" data-page="home">작품 목록</button></div>';
+   const first=main.firstElementChild;if(first)first.after(box);else main.append(box);
+   const people=data.characters.filter(c=>c.era==='후대 길드');
+   if(people.length){const heading=document.createElement('h3');heading.textContent='등장인물';const grid=document.createElement('div');grid.className='character-grid';grid.innerHTML=people.map(characterCard).join('');box.after(heading,grid);}
+ }
+ render=function(){previous();const main=document.querySelector('#main');if(!main)return;if(page==='home')workHome(main);if(page==='guild')guildLanding(main);};
+ document.addEventListener('click',e=>{
+   if(e.target.closest('[data-work-guild-people]')){e.preventDefault();eraFilter='후대 길드';search='';selected=null;go('characters');}
+   else if(e.target.closest('[data-work-guild]')){e.preventDefault();go('guild');}
+ });
+ render();
+})();
