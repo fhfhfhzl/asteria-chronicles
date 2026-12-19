@@ -16,7 +16,7 @@
  toggle?.addEventListener('click',()=>setMenu(!sidebar.classList.contains('open')));
  close?.addEventListener('click',()=>setMenu(false));
  scrim?.addEventListener('click',()=>setMenu(false));
- document.getElementById('nav')?.addEventListener('click',()=>setMenu(false));
+ document.getElementById('nav')?.addEventListener('click',e=>{if(e.target.closest('button[data-page],a[href]'))setMenu(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
  window.addEventListener('resize',()=>{if(innerWidth>980)setMenu(false)});
  document.querySelector('.mobile-logo')?.addEventListener('click',e=>{
