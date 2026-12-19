@@ -851,12 +851,6 @@ render();
 
 /* Character directory: concise cards and identity-safe portrait fallback. */
 (() => {
- const originalPortrait=portraitFor;
- portraitFor=function(c){
-   if(c.era!=='후대 길드')return originalPortrait(c);
-   const image=images[c.imageId||'']||CONCEPT_PORTRAITS[c.name]||EXTRA_ARCHIVE_PORTRAITS[c.name];
-   return image?'<img src="'+esc(image)+'" alt="'+esc(c.name)+' 초상 이미지" loading="lazy">':'<span class="portrait-pending">초상화 준비 중</span>';
- };
  const previous=render;
  const css=document.createElement('style');
  css.textContent='.directory-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr))!important;gap:14px!important}.directory-cards .char-card{overflow:hidden;border-radius:12px;cursor:pointer}.directory-cards .portrait{aspect-ratio:3/4;height:auto!important;width:100%;overflow:hidden;display:grid;place-items:center;background:#182638}.directory-cards .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%}.directory-cards .char-body{padding:12px!important}.directory-cards h4{margin:0 0 5px;font-size:16px;line-height:1.35}.directory-cards p{margin:3px 0;font-size:13px;line-height:1.4}.directory-age{color:#e5cc99}.portrait-pending{font-size:12px;color:#aab5c4;text-align:center;padding:8px}.directory-filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.directory-filters button[aria-pressed=true]{border-color:#e5cc99;color:#e5cc99;font-weight:bold}@media(max-width:480px){.directory-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.directory-cards h4{font-size:14px}}';
