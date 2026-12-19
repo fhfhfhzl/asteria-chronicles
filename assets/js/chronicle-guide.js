@@ -848,3 +848,40 @@ render();
  };
  render();
 })();
+
+/* Character directory: concise cards and identity-safe portrait fallback. */
+(() => {
+ const originalPortrait=portraitFor;
+ portraitFor=function(c){
+   if(c.era!=='후대 길드')return originalPortrait(c);
+   const image=images[c.imageId||'']||CONCEPT_PORTRAITS[c.name]||EXTRA_ARCHIVE_PORTRAITS[c.name];
+   return image?'<img src="'+esc(image)+'" alt="'+esc(c.name)+' 초상 이미지" loading="lazy">':'<span class="portrait-pending">초상화 준비 중</span>';
+ };
+ const previous=render;
+ const css=document.createElement('style');
+ css.textContent='.directory-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr))!important;gap:14px!important}.directory-cards .char-card{overflow:hidden;border-radius:12px;cursor:pointer}.directory-cards .portrait{aspect-ratio:3/4;height:auto!important;width:100%;overflow:hidden;display:grid;place-items:center;background:#182638}.directory-cards .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%}.directory-cards .char-body{padding:12px!important}.directory-cards h4{margin:0 0 5px;font-size:16px;line-height:1.35}.directory-cards p{margin:3px 0;font-size:13px;line-height:1.4}.directory-age{color:#e5cc99}.portrait-pending{font-size:12px;color:#aab5c4;text-align:center;padding:8px}.directory-filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.directory-filters button[aria-pressed=true]{border-color:#e5cc99;color:#e5cc99;font-weight:bold}@media(max-width:480px){.directory-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.directory-cards h4{font-size:14px}}';
+ document.head.append(css);
+ render=function(){
+   previous();
+   if(page!=='characters'||selected)return;
+   const main=document.querySelector('#main'),grid=main?.querySelector('.character-grid'),filter=main?.querySelector('#eraFilter');
+   if(!main||!filter)return;
+   const bar=document.createElement('div');bar.className='directory-filters';
+   for(const opt of Array.from(filter.options)){
+     const button=document.createElement('button');button.type='button';button.className='btn small';button.textContent=opt.textContent.replaceAll('500년','150년');button.setAttribute('aria-pressed',String(opt.value===eraFilter));button.addEventListener('click',()=>{eraFilter=opt.value;render();});bar.append(button);
+   }
+   filter.hidden=true;filter.style.display='none';filter.parentElement.after(bar);
+   if(!grid)return;
+   grid.classList.add('directory-cards');
+   for(const card of grid.querySelectorAll('[data-character]')){
+     const c=data.characters.find(x=>x.id===card.dataset.character);if(!c)continue;
+     const body=card.querySelector('.char-body');if(!body)continue;
+     body.innerHTML='<h4>'+esc(c.name)+'</h4><p class="directory-age">'+esc(c.age||'나이 미정')+'</p><p>'+esc(c.role||'역할 미정')+'</p>';
+     const portrait=card.querySelector('.portrait');
+     if(portrait&&!portrait.querySelector('img')&&!portrait.querySelector('.portrait-pending'))portrait.innerHTML='<span class="portrait-pending">초상화 준비 중</span>';
+     card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',c.name+' 상세 정보');
+     card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
+   }
+ };
+ render();
+})();
