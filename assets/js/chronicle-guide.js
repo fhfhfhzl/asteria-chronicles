@@ -818,3 +818,33 @@ render();
  };
  render();
 })();
+
+/* Home final pass: prioritize stories, visual navigation and chronology. */
+(() => {
+ const previous=render;
+ const css=document.createElement('style');
+ css.textContent='.home-directory{margin:28px 0}.home-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}.home-directory-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;min-height:86px;background:#182638;border:1px solid #35465b;border-radius:10px;color:inherit;cursor:pointer}.home-directory-grid strong{color:#e5cc99;font-size:15px}.home-directory-grid small{font-size:12px;opacity:.8}.home-directory-grid button:hover,.home-directory-grid button:focus-visible{border-color:#e5cc99}.home-archive{margin-top:24px}.home-archive>summary{cursor:pointer;padding:14px;color:#e5cc99;font-weight:700}.home-archive>div{padding:0 12px 12px}';
+ document.head.append(css);
+ render=function(){
+   previous();
+   if(page!=='home')return;
+   const main=document.querySelector('#main');
+   const intro=main?.querySelector('.work-intro'),tiles=main?.querySelector('.work-landing'),era=main?.querySelector('.era-overview');
+   if(!intro||!tiles||!era)return;
+   const directory=document.createElement('section');directory.className='home-directory';
+   directory.innerHTML='<h3>세계관 둘러보기</h3><div class="home-directory-grid">'+[
+    ['characters','인물 도감','영웅과 등장인물'],['regions','국가·도시','문화와 생활'],['map','대륙 지도','지역의 위치'],['gods','신과 신계','신과 속성'],['monsters','몬스터 도감','생태와 위험도'],['relations','인물 관계','가족과 동료'],['combat','전투 방식','마법과 능력'],['guild','길의 등불','길드와 프리퀄']
+   ].map(([key,title,desc])=>'<button type="button" data-page="'+key+'"><strong>'+title+'</strong><small>'+desc+'</small></button>').join('')+'</div>';
+   const archive=document.createElement('details');archive.className='panel home-archive';
+   const summary=document.createElement('summary');summary.textContent='설정 자료 및 관리';archive.append(summary);
+   const contents=document.createElement('div');archive.append(contents);
+   const keep=new Set([intro,tiles,era]);
+   for(const el of Array.from(main.children)){
+     if(keep.has(el))continue;
+     if(el.classList.contains('work-quick')){el.remove();continue;}
+     contents.append(el);
+   }
+   main.replaceChildren(intro,tiles,directory,era,archive);
+ };
+ render();
+})();
