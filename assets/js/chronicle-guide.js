@@ -576,19 +576,19 @@ render = function renderArchiveEdition(){
     }
   }
   // v20 verified additions; pending records remain explicitly marked.
-  if (['home','lore','guild','regions'].includes(page)) {
+  if (page==='lore') {
     const base = location.pathname.includes('/pc/') ? '../' : './';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>세계관 확장 · v20 통합 검토</h3><p>확인된 종족·국가 문화·생활·경제·제도 설정을 정리했습니다. 미복원 및 충돌 항목은 검토 중입니다.</p><p><a class="btn" href="'+base+'world-v20.html">v20 세계관 확장 열람</a></p></section>');
   }
-  if (['home','lore','guild','regions','timeline','stories'].includes(page)) {
+  if (page==='lore') {
     const base=location.pathname.includes('/pc/')?'../':'./';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v21 공식 확정 · 2026-12-15</h3><p>본편 합류 정정, 간부 연표, 엘프·악마·정령 및 길드 의뢰 규칙.</p><p><a class="btn" href="'+base+'world-v21.html">v21 확정 설정 열람</a></p></section>');
   }
-  if (['home','lore'].includes(page) || (page==='characters'&&!selected)) {
+  if (page==='lore') {
     const base=location.pathname.includes('/pc/')?'../':'./';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v22 공식 확정 · 인물 프로필</h3><p>영웅 13인과 루비·조이의 키, 몸무게, MBTI.</p><p><a class="btn" href="'+base+'world-v22.html">15인 프로필 표 보기</a></p></section>');
   }
-  if (['home','lore'].includes(page)) {
+  if (page==='lore') {
     const base=location.pathname.includes('/pc/')?'../':'./';
     $('#main').insertAdjacentHTML('beforeend','<section class="panel guide-reading"><h3>v23 최신 확정 · 홈페이지와 통합설정집 정합성</h3><p>노먼·바렌·렌, 녹스 간부 및 프리퀄 기록을 통일했습니다. v22 인물 프로필은 유지합니다.</p><p><a class="btn" href="'+base+'ASTERIA_통합설정집_v23.md">통합설정집 v23</a> <a class="btn" href="'+base+'canon/2026-12-16-v23-archive-sync.md">정정 전문</a></p></section>');
   }
