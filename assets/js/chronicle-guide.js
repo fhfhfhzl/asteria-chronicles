@@ -901,3 +901,30 @@ render();
 (()=>{const prev=render;render=function(){const c=data.characters.find(x=>x.id==='extra_28'||x.name==='기르기오 아르벨라제');if(c){c.age='30세 (카이엔 18세 기준, 12살 연상)';}prev();};render();})();
 
 (()=>{const prev=render;render=function(){for(const c of data.characters){if(c.id==='canon-norman-pitts')c.name='노먼 콜린스';if(c.id==='c8')c.name='렌 피츠';}prev();};render();})();
+
+/* Regional atlas: overview cards, focused country pages and expandable city records. */
+(()=>{
+const previous=render;
+const css=document.createElement('style');css.textContent='.atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.atlas-card{display:flex;flex-direction:column;gap:9px;text-align:left;padding:20px;cursor:pointer;border:1px solid #526078;border-radius:14px;background:linear-gradient(145deg,#243449,#182435);color:#f1e9dc}.atlas-card h3{margin:0}.atlas-card p{margin:0;line-height:1.65}.atlas-card small{color:#d8c29a}.atlas-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.atlas-tabs button[aria-pressed=true]{border-color:#e5cc99;color:#e5cc99}.atlas-city{margin:10px 0;padding:14px;border:1px solid #526078;border-radius:10px}.atlas-city summary{cursor:pointer;font-weight:bold}.atlas-city .city-tile{margin-top:12px}.atlas-related{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.atlas-related .portrait{aspect-ratio:3/4;height:auto;overflow:hidden}.atlas-related img{width:100%;height:100%;object-fit:cover}.atlas-related .char-body{padding:8px}.atlas-related .char-body p{display:none}';document.head.append(css);
+let active='overview',last='';
+const openRegion=name=>{regionFilter=name;active='overview';render();window.scrollTo(0,0);};
+render=function(){previous();if(page!=='regions')return;const main=document.querySelector('#main');if(!main)return;const filter=main.querySelector('#regionFilter');if(!filter)return;const tools=filter.closest('.tools');if(last!==regionFilter){active='overview';last=regionFilter;}
+if(regionFilter==='전체'){
+ const grid=document.createElement('div');grid.className='atlas-grid';
+ for(const r of data.regions){const cities=OFFICIAL_CITIES[r.name]||[];const capital=cities.find(x=>/수도|왕도|평의회 소재/.test(x[1]));const card=document.createElement('button');card.className='atlas-card';card.type='button';card.innerHTML='<small>'+esc(r.name==='포르카'?'멸망한 국가 · 옛 영토':'국가 도감')+'</small><h3>'+esc(r.name)+'</h3><p>'+esc((r.detail||'').split(' | ')[0].split(/(?<=다\.)\s/).slice(0,2).join(' '))+'</p><small>'+esc(capital?capital[0]+' · ':'')+cities.length+'개 도시·지역</small>';card.onclick=()=>openRegion(r.name);grid.append(card);}
+ const ruins=document.createElement('button');ruins.className='atlas-card';ruins.innerHTML='<small>독립 옛터</small><h3>리엔느</h3><p>국가에 속하지 않았던 엘프 숲마을의 폐허.</p>';ruins.onclick=()=>openRegion('리엔느 옛터');grid.append(ruins);
+ while(tools.nextSibling)tools.nextSibling.remove();main.append(grid);return;
+}
+if(regionFilter==='리엔느 옛터')return;
+const r=data.regions.find(x=>x.name===regionFilter);if(!r)return;
+const panel=Array.from(main.children).find(x=>x.classList.contains('panel')&&x.querySelector('h3')?.textContent===r.name);if(!panel)return;
+const culture=panel.querySelector('.culture-box'),cities=panel.querySelector('.city-atlas'),chips=panel.querySelector('.chips');
+const tabs=document.createElement('div');tabs.className='atlas-tabs';const panes={};
+const add=(id,label,node)=>{if(!node)return;panes[id]=node;const b=document.createElement('button');b.className='btn small';b.textContent=label;b.onclick=()=>{active=id;show();};b.dataset.atlasTab=id;tabs.append(b);};
+const overview=document.createElement('div');for(const el of Array.from(panel.children))if(el!==culture&&el!==cities&&el!==chips&&!el.matches('h3,.kicker'))overview.append(el);
+add('overview','국가 개요',overview);add('culture','정치·문화·생활',culture);
+if(cities){for(const tile of Array.from(cities.querySelectorAll('.city-tile'))){const d=document.createElement('details');d.className='atlas-city';const s=document.createElement('summary');s.textContent=(tile.querySelector('strong')?.textContent||'')+' · '+(tile.querySelector('small')?.textContent||'');tile.replaceWith(d);d.append(s,tile);}add('cities','도시·마을',cities);}
+const related=document.createElement('div');related.className='atlas-related';if(chips){for(const b of chips.querySelectorAll('[data-character]')){const c=data.characters.find(x=>x.id===b.dataset.character);if(c)related.insertAdjacentHTML('beforeend',characterCard(c));}if(!related.children.length)related.textContent='등록된 출신 인물 없음';chips.remove();}add('people','관련 인물',related);
+panel.append(tabs,...Object.values(panes));const show=()=>{if(!panes[active])active='overview';for(const [id,node] of Object.entries(panes))node.hidden=id!==active;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.atlasTab===active));};show();
+};render();
+})();
