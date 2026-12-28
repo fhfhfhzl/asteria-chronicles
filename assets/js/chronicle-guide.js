@@ -113,7 +113,7 @@ function updateChronicleRecords(archive) {
   for(const [id,name,age,appearance,personality] of [['v16_dietrich','디트리히 드 프리드리히','9세','은발, 푸른 눈, 바렌을 닮은 늑대상','영리하고 자존심과 장난기가 강하다. 검술·체스·승마를 좋아한다.'],['v16_felix','펠릭스 드 프리드리히','7세','부드러운 은발, 푸른 눈, 통통한 볼과 강아지상','밝고 호기심 많고 짓궂다. 그림·공놀이·숨바꼭질을 좋아한다.']]){
     addPerson({id,name,age,era:'500년 전',country:'루가르 왕국',race:'블라이드족',role:'프리드리히 공작가의 어린 아들',appearance,personality,family:'부모 에드문트·마리엘, 형 바렌, 나머지 한 명은 친형제.',history:'바렌을 존경하지만 어려워한다. 함께 놀 시간이 적었으며 바렌도 동생들과 가까워지는 방법을 잘 모른다.',relationships:'형 바렌에게 형님이라 부르며 존댓말을 쓴다. 두 어린 형제끼리는 반말.',speech:'바렌에게 존댓말, 어린 형제끼리는 반말.'});
   }
-  for(const [id,age] of [['c6','2부 초반 18세 / 후반 19세'],['c7','2부 초반 16세 / 후반 17세'],['c9','2부 초반 19세 / 후반 20세'],['c10','2부 초반 19세 / 후반 20세'],['c11','2부 초반 16세 / 후반 17세'],['c12','외형 19세 / 실제 연령 미상'],['c13','1부 합류 14세·종결 15세 / 2부 실제 165세·외형 19세']])up(id,{age});
+  for(const [id,age] of [['c6','2부 초반 18세 / 후반 19세'],['c7','2부 초반 16세 / 후반 17세'],['c9','2부 초반 19세 / 후반 20세'],['c10','2부 초반 19세 / 후반 20세'],['c11','2부 초반 16세 / 후반 17세'],['c12','1부 본인 인식 14세(합류)·15세(종료) / 2부 외형 19세 / 실제 연령 미상'],['c13','1부 합류 13세·종결 14세 / 2부 실제 164세·외형 19세']])up(id,{age});
   up('c7',{speech:'형 카엘과 세라에게 반말, 그 외 전원에게 존댓말(판타지 저택 기준). 온화하고 논리적.'});
   up('c11',{speech:'친오빠 시온과 카이에게 반말, 그 외 전원에게 존댓말(판타지 저택 기준). 부드럽고 조심스러운 말투.'});
   up('c6',{speech:'2부 인물에게 반말, 1부 인물에게 존댓말(판타지 저택 기준). 공식 외교 예법은 별도.'});
@@ -123,7 +123,7 @@ function updateChronicleRecords(archive) {
   change('c5','appearance',s=>s.replace('마력이 많아 노화가 느리지만 불로불사는 아니다.','시간의 탑에서 약 100년간 육체 시간이 멈췄다. 마력량 때문이 아니며 불로불사도 아니다.'));
   change('c12','history',s=>s.replaceAll('500년 동안','약 150년 동안'));
   change('c13','family',s=>s.replace('500년 전 연인: 카이엔 아르벨라제.','1부 짝사랑 대상: 카이엔 아르벨라제. 두 사람은 연인이 아니었다.'));
-  append('c13','history','1부 종결 시 15세, 봉인 4년 후 19세에 녹스를 깨우고 노화가 멈췄으며 2부 실제 나이는 165세다. 약 146년은 노화 정지 기간이며 정신 지배 기간과 동일하지 않다.');
+  append('c13','history','1부 합류 13세, 종결 시 14세, 봉인 5년 후 19세에 녹스를 깨우고 노화가 멈췄으며 2부 실제 나이는 164세다. 약 145년은 노화 정지 기간이며 정신 지배 기간과 동일하지 않다.');
   const zero=get('c_1795287655006_4gm6a');if(zero){zero.age='실제 나이 미정 / 외형 19세';zero.history=zero.history.replace('약 200년 전','1부 이후').replace('의사와 무관하게 복종하도록 강제했다.','신체를 지배하지만 의식과 의지는 지배하지 않는다.');zero.notes=zero.notes.replace('실제 나이: 200세.','실제 나이: 미정.').replace('200년의 생애와 오랜 복종에도 불구하고','오랜 복종에도 불구하고');zero.family='포르카 마지막 왕녀. 국왕·왕비인 부모와 형제자매는 멸망 과정에서 사망했다. 이름·수·정확한 사망 경위는 미정.';}
   const gia=get('c23');if(gia){gia.family='아버지 한성호(58, 지구인 건축설계사), 어머니 엘레나 메르벨(55, 파르디아 출신 번개 마검사), 남동생 한지훈(25, IT 회사원).';gia.history='서울에서 지구인 아버지와 아스테리아인 어머니 사이에 태어났다. 경영학과를 졸업하고 기업 경영지원팀에서 일하다 퇴사했다. 현장 구조원·모험가로 활동한 뒤 강현우와 헤어져 아스테리아로 갔다가 국가 경매에서 길의 등불 건물을 충동적으로 인수했다. 과거 불법 몬스터 밀매 조직 간부를 처단했지만 녹스 간부는 아니다.';gia.relationships='강현우와 결별. 레온 애쉬포드와 쌍방 호감, 정식 교제 전. 직원과 모험가들의 전문성을 존중한다.';gia.personality='명랑하고 행동력이 빠르며 친화력과 오지랖, 충동구매 성향이 있다. 위험과 구조 안전에는 단호하다. 여행·게임·맛집·쇼핑을 좋아한다.';gia.era='후대 길드';gia.race='지구인·아스테리아인 혼혈';gia.country='대한민국 서울 / 파르디아 벨로른';}
   addPerson({id:'v17_leon_ashford',name:'레온 애쉬포드',age:'32세',era:'후대 길드',race:'인간족',country:'파르디아',role:'현역 모험가',magic:'B',adventure:'A',appearance:'187cm, 86kg, 탄탄한 근육질, 짙은 잿빛 갈색 머리, 호박색 눈.',style:'바람 속성 장검 마검술. 토벌·호위·탐험·지속전.',personality:'ESTP. 능청스럽고 사교적이며 적극적이다. 요리·여행·수영을 즐긴다.',history:'마레티아 출신. 20세부터 12년간 모험가 활동. 지아와 인수 약 2년 전 같은 토벌 의뢰에서 만나 도움을 받았다. 인수 뒤 길의 등불에 등록한 단골 모험가.',family:'평범한 상인 집안 출신, 미혼.',relationships:'지아와 쌍방 호감. 정식 교제 전. 지아의 지구 출신 사실을 모른다.',speech:'지아와 반말.'});
@@ -132,7 +132,7 @@ function updateChronicleRecords(archive) {
   put(archive.events,'after-kaien-04','전후 바렌과 조이의 재회·결별·정략혼',familyStory);
   put(archive.lore,'addition45','바렌·조이·렌의 혈통',familyStory+' 비교 연표: 조이 -18~70년, 아들 노먼 콜린스 1~87년, 증조부 33~133년, 조부 65~135년, 어머니 98~136년, 렌 131년 출생.','인물과 관계');
   put(archive.lore,'added-lore-118','시온과 세라의 종족','둘 다 포르카족이다. 포르카는 1부 이후 약 15년간의 간접 공작으로 몰락하여 2부 이전 멸망했다.','인물과 관계');
-  put(archive.lore,'v17_timeline','최신 공식 연표 · 150년','1부 녹스 최초 봉인 0년, 최초 해제 4년, 길의 등불 시작 147년, 2부 150년. 카엘·카이는 기르기오의 직계 5대손. 렌은 바렌·조이의 직계 5대손. 루나의 실제 나이는 미상.','역사와 연표');
+  put(archive.lore,'v17_timeline','최신 공식 연표 · 150년','1부 녹스 최초 봉인 0년, 최초 해제 5년, 길의 등불 시작 147년, 2부 150년. 카엘·카이는 기르기오의 직계 5대손. 렌은 바렌·조이의 직계 5대손. 루나의 실제 나이는 미상.','역사와 연표');
   put(archive.lore,'v17_earth','지구와 아스테리아 왕래','지구 1일 = 아스테리아 3일. 양방향 왕래, 물건·화폐 이동, 타인 동반 이동 가능(지아는 타인 동반 가능성을 모른다). 정식 직접 환전기관 없음. 노화·발동 원리 미정.','세계관');
   if(archive.guild){archive.guild.series='길의 등불 · 정식 프리퀄 (2부 3년 전, 147년) · 시즌 1 36화·6장';archive.guild.description='파르디아 벨로른의 민간 모험가 길드. 지아가 실연 직후 충동적으로 국가 경매에서 인수했다. 일상·코미디·인간관계와 세계관, 길드 운영을 중심으로 한다.';if(!archive.guild.notes.includes('레온 애쉬포드'))archive.guild.notes+='\n단골 모험가 레온 애쉬포드·노엘·세린. 지아는 체불임금을 사비로 갚지 않으며 국가는 선지급 후 전 책임자에게 회수한다.';}
 
@@ -207,14 +207,14 @@ function updateChronicleRecords(archive) {
     for(const k of ['appearance','notes','history'])if(typeof p[k]==='string')p[k]=p[k].replace(/본편 현재 실제 나이 약 \d+세\.?/g,'').replace(/실제(?: 나이)?(?: 약)? \d+세/g,'실제 연령은 v21 합류 연표 기준');
     v21Append(p,'notes','v21 제'+order+' 간부 · 봉인 약 '+year+'년 전 합류, '+age+'세에 노화 정지. '+motive);
   }
-  v21Append(get('c13'),'notes','6번째 간부로 봉인 4년 후 비자발적으로 편입. 2부 카엘·렌과 첫 만남은 바르가스전 이후.');
+  v21Append(get('c13'),'notes','6번째 간부로 봉인 5년 후 비자발적으로 편입. 2부 카엘·렌과 첫 만남은 바르가스전 이후.');
   const t3=archive.events.find(e=>e.id==='t3');if(t3){t3.title='1부 시작 · 에일린의 합류';v21Append(t3,'detail','아리아와 루나는 본편 시작 전 이미 합류했다. 에일린이 일곱 번째 동료가 된다.');}
   v21Append(archive.guild,'adventureRules','1부에는 모험 등급 제도가 없고 후대는 F~SS를 사용한다. 정식 등록 없이도 길드 의뢰 수행이 가능하다.');
   for(const [id,title,detail,category] of [
     ['v21_elves','엘프 계열 · v21','엘프는 여러 종족을 아우르는 분류. 에르디야족은 멸망했으며 모르텐과 에일린은 예외적 생존자. 세라핀족과 세피라족은 현존 엘프 계열. 네코라족은 멸망한 수인 계열. 에린 로웰은 세피라족 엘프.','종족'],
     ['v21_demons','악마와 구마 · v21','악마는 존재의 본질이 악한 의지에 의해 변질된 상태의 분류. 선천적 악마와 특수한 조건을 통한 변질이 가능하나 단순 악행·불로·지배만으로 악마가 되지 않는다. 구마는 영혼 감지와 구별한다.','마법과 존재'],
     ['v21_spirits','정령 · v21','자연과 속성의 마력이 응집되어 탄생한 생명체. 모든 속성에 대응할 수 있고 선악과 지능은 개체별로 다르다. 교감과 계약으로 협력하며 마력 소진 시 자연으로 돌아가 재형성될 수 있다.','마법과 존재'],
-    ['v21_generals','녹스 간부 합류 연표 · v21','최초 봉인 0년 기준 모르텐 -160년(15세), 벨로스 -115년(18세), 바르가스 -65년(43세), 세르칸 -45년(22세), 네르시아 -20년(27세), 에일린 +4년(19세). 간부가 된 것만으로 악마가 되는 것은 아니다.','역사와 연표']
+    ['v21_generals','녹스 간부 합류 연표 · v21','최초 봉인 0년 기준 모르텐 -160년(15세), 벨로스 -115년(18세), 바르가스 -65년(43세), 세르칸 -45년(22세), 네르시아 -20년(27세), 에일린 +5년(19세). 간부가 된 것만으로 악마가 되는 것은 아니다.','역사와 연표']
   ]){const old=archive.lore.find(x=>x.id===id);const rec={id,title,detail,category};if(old)Object.assign(old,rec);else archive.lore.unshift(rec);}
   // v23: reconcile public archive with the consolidated canon; only scoped fields are changed.
   const generalsV23 = [
@@ -642,7 +642,7 @@ render = function(){
   if(page==='home'||page==='lore'){
     const base=location.pathname.includes('/pc/')?'../':'./';
     const section=document.createElement('section');section.className='panel guide-reading';
-    section.innerHTML='<h3>최신 설정 · v26</h3><p>신계 20인과 로제·세라·멜킨, v25 악역 연구 및 저택 전용 기록을 반영했습니다.</p><p><a class="btn" href="'+base+'world-v26.html">v26 추가 설정</a> <a class="btn" href="'+base+'ASTERIA_통합설정집_v26.md">통합설정집 v26</a> <a class="btn" href="'+base+'world-v24.html">v24 기록</a></p>';
+    section.innerHTML='<h3>최신 설정 · v27</h3><p>에일린·루나의 1부 연령과 봉인 해제 연표를 확정했습니다.</p><p><a class="btn" href="'+base+'world-v27.html">v27 추가 설정</a> <a class="btn" href="'+base+'ASTERIA_통합설정집_v27.md">통합설정집 v27</a> <a class="btn" href="'+base+'world-v26.html">v26 기록</a></p>';
     main.prepend(section);
     const older=Array.from(main.querySelectorAll('.guide-reading')).filter(el=>/^v2[0-3]|^세계관 확장 · v20/.test(el.querySelector('h3')?.textContent||''));
     if(older.length){const d=document.createElement('details');d.className='panel';const summary=document.createElement('summary');summary.textContent='이전 설정집 및 변경 이력';d.append(summary);older[0].before(d);older.forEach(el=>d.append(el));}
@@ -767,7 +767,7 @@ render();
    const rows=[
     ['고대','구세계와 신들','구세계가 멸망한 뒤 신들은 생명을 직접 해치지 않기로 합의했다.',[]],
     ['0년','1부 · 최초 봉인','마왕과 맞선 영웅들의 시대. 녹스가 처음 봉인된다.',['카이엔 아르벨라제','바렌 드 프리드리히']],
-    ['4년','봉인 해제','최초 봉인으로부터 4년 후 녹스의 봉인이 해제된다.',[]],
+    ['5년','봉인 해제','최초 봉인으로부터 5년 후 녹스의 봉인이 해제된다.',[]],
     ['147년','프리퀄 · 길의 등불','지아가 벨로른의 길드를 인수한다. 2부 시작 3년 전.',['지아','레온 애쉬포드']],
     ['150년','2부 · 새로운 영웅','카엘과 새로운 동료들의 이야기가 펼쳐진다.',['카엘 아르벨라제','렌 피츠']]
    ];
@@ -988,5 +988,37 @@ panel.append(tabs,...Object.values(panes));const show=()=>{if(!panes[active])act
       const tools=main.querySelector('.tools');if(tools)tools.after(panel);else main.prepend(panel);
     }
   };
+  render();
+})();
+
+/* Official canon v27, 2026-12-28: Eileen and Luna, shared mobile/PC. */
+(() => {
+  const eileenAge='1부 합류 13세·종결 14세 / 2부 실제 164세·외형 19세';
+  const lunaAge='1부 본인 인식 14세(합류)·15세(종료) / 2부 외형 약 19세 / 실제 연령 미상';
+  const eileenHistory='1부에 13세로 합류하여 14세에 전쟁을 마쳤다. 최초 봉인 5년 후 19세에 녹스의 봉인을 해제해 노화가 정지했다. 2부 실제 164세, 외형 19세. 노화 정지 기간 약 145년은 정신 지배 기간과 동일하지 않다.';
+  const lunaHistory='1부 합류 당시 본인은 14세라고 알고 있었고 전쟁 종료 당시 15세가 되었다. 실제 연령은 미상이며 2부 외형은 약 19세다.';
+  const pairs=[["에일린 +4년(19세)","에일린 +5년(19세)"],["4년(최초 해제)","5년(최초 해제)"],["봉인 4년 후","봉인 5년 후"],["해제 4년","해제 5년"],["최초 해제 = 4년","최초 해제 = 5년"],["4년 후 최초 봉인 해제","5년 후 최초 봉인 해제"],["에일린은 14세에 합류하고 1부 약 6개월 중 생일을 맞아 전쟁 종료 당시 15세다.","에일린은 13세에 합류하고 1부 약 6개월 중 생일을 맞아 전쟁 종료 당시 14세다."],["1부 합류 14세 / 전쟁 종료 15세","1부 합류 13세 / 전쟁 종료 14세"],["합류 당시 14세였으며 1부 도중 생일을 맞아 전쟁 종료 당시 15세가 되었다.","합류 당시 13세였으며 1부 도중 생일을 맞아 전쟁 종료 당시 14세가 되었다."],["1부에서 14세에 합류해 전쟁 종료 당시 15세가 된 에일린","1부에서 13세에 합류해 전쟁 종료 당시 14세가 된 에일린"],["카이엔과 14세 에일린","카이엔과 13~14세 에일린"],["165세","164세"],["146년","145년"],["카이엔을 되살릴 방법을 약 4년 동안 찾았고","카이엔을 되살릴 방법을 약 5년 동안 찾았고"],["- 루나의 실제 나이는 미상이다. 약 150년","- 루나는 1부 합류 당시 자신이 14세라고 알고 있었으며 전쟁 종료 당시 15세가 되었다. 실제 나이는 미상이다. 약 150년"],["기존 1부 나이 유지 원칙의 예외다.","루나와 함께 1부 나이 유지 원칙의 예외다."],["리엔느 멸망 후 14세 에일린","리엔느 멸망 후 13세 에일린"],["1부에서 14세 에일린은","1부에서 13세에 합류해 14세가 된 에일린은"],["1부 종결 시 15세","1부 합류 13세, 종결 시 14세"],["1부 합류 14세·종결 15세","1부 합류 13세·종결 14세"],["최초 봉인으로부터 4년 후","최초 봉인으로부터 5년 후"]];
+  const normalize=s=>pairs.reduce((v,[a,b])=>v.replaceAll(a,b),s);
+  function applyV27(a) {
+    if(!a||!Array.isArray(a.characters))return;
+    for(const row of [...a.characters,...(a.events||[]),...(a.lore||[])]) {
+      for(const key of Object.keys(row))if(typeof row[key]==='string')row[key]=normalize(row[key]);
+    }
+    for(const [id,age,history] of [['c13',eileenAge,eileenHistory],['c12',lunaAge,lunaHistory]]){
+      const c=a.characters.find(x=>x.id===id);if(!c)continue;
+      c.age=age;
+      if(!String(c.history||'').includes(history))c.history=String(c.history||'').trim()+'\n\n'+history;
+    }
+    if(Array.isArray(a.lore)){
+      const row={id:'canon_v27_ages',title:'v27 · 에일린·루나 1부 연령 및 연표',category:'역사와 연표',detail:eileenHistory+' '+lunaHistory+' 비교 연표: 최초 봉인 0년, 최초 해제 5년, 길의 등불 147년, 2부 150년. 전후 약 3년 여행 유지.'};
+      const prior=a.lore.find(x=>x.id===row.id);
+      if(prior)Object.assign(prior,row);else a.lore.unshift(row);
+    }
+  }
+  const priorUpdate=updateChronicleRecords;
+  updateChronicleRecords=function(a){priorUpdate(a);applyV27(a);};
+  applyV27(data);
+  const priorRender=render;
+  render=function(){applyV27(data);priorRender();};
   render();
 })();
