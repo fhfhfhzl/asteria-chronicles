@@ -714,7 +714,7 @@ render();
    for(const b of buttons)if(!used.has(b.dataset.page))fragment.append(b);
    nav.replaceChildren(fragment);
    const base=location.pathname.includes('/pc/')?'../':'./';
-   const link=document.createElement('a');link.className='archive-v24-link';link.href=base+'world-v24.html';link.textContent='최신 설정 · v24';nav.append(link);
+   const link=document.createElement('a');link.className='archive-v24-link';link.href=base+'world-v27.html';link.textContent='최신 설정 · v27';nav.append(link);
  }
  const style=document.createElement('style');style.textContent='.archive-nav-group{border:0;margin:4px 0}.archive-nav-group>summary{cursor:pointer;padding:12px 10px;font-weight:700;color:#e5cc99;font-size:14px}.archive-nav-group>button{display:block;width:100%;text-align:left;padding-left:24px!important}.archive-v24-link{display:block;padding:12px 10px;color:#e5cc99;font-size:13px;text-decoration:none}.archive-nav-group>summary:focus-visible,.archive-v24-link:focus-visible{outline:2px solid #e5cc99;outline-offset:2px}';document.head.append(style);
  render=function(){previous();organize();};
